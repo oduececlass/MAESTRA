@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.1.2 Solar Cell Physics &amp; AI Lab</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+:root{
+  /* Bright / Light Theme (Default) */
+  --bg:#f1f5f9;
+  --bg-grad:linear-gradient(180deg,#f8fafc 0%,#edf2f7 100%);
+  --surface:#ffffff;
+  --surface-soft:#f8fafc;
+  --surface-tint:#eef7f6;
+  --topbar-bg:rgba(255,255,255,.92);
+  --line:#dbe4ee;
+  --line-strong:#cbd5e1;
+  --ink:#0f172a;
+  --muted:#475569;
+  --accent:#0d9488;
+  --accent-ink:#0f766e;
+  --accent-soft:rgba(13,148,136,.12);
+  --btn-bg:#ffffff;
+  --btn-hover:#f0fdfa;
+  --input-bg:#ffffff;
+  --good:#059669;
+  --blue:#2563eb;
+  --amber:#d97706;
+  --bad:#dc2626;
+  --msg-a:#f8fafc;
+  --msg-u:#e6f7f5;
+  --msg-u-brd:#99f6e4;
+  --msg-sys:#eef2ff;
+  --msg-sys-ink:#3730a3;
+  --eq-bg:#fef3c7;
+  --eq-ink:#92400e;
+  --eq-brd:#fde68a;
+  --shadow:0 4px 16px rgba(15,23,42,.06);
+  --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#07101d;
+  --bg-grad:radial-gradient(1200px 700px at 20% -10%,#102544 0%,#060e1a 65%);
+  --surface:#0f1f36;
+  --surface-soft:#0b1729;
+  --surface-tint:rgba(13,148,136,.14);
+  --topbar-bg:rgba(8,18,32,.9);
+  --line:rgba(148,187,233,.16);
+  --line-strong:rgba(148,187,233,.3);
+  --ink:#eef5ff;
+  --muted:#9ab2ce;
+  --accent:#38d3c4;
+  --accent-ink:#5eead4;
+  --accent-soft:rgba(56,211,196,.18);
+  --btn-bg:rgba(255,255,255,.05);
+  --btn-hover:rgba(56,211,196,.14);
+  --input-bg:#071222;
+  --good:#34d399;
+  --blue:#60a5fa;
+  --amber:#fbbf24;
+  --bad:#f87171;
+  --msg-a:rgba(255,255,255,.05);
+  --msg-u:rgba(56,211,196,.16);
+  --msg-u-brd:rgba(56,211,196,.38);
+  --msg-sys:rgba(99,102,241,.14);
+  --msg-sys-ink:#c7d2fe;
+  --eq-bg:rgba(251,191,36,.13);
+  --eq-ink:#fde68a;
+  --eq-brd:rgba(251,191,36,.3);
+  --shadow:0 6px 22px rgba(0,0,0,.32);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background:var(--bg-grad) fixed;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 22px;border-bottom:1px solid var(--line);background:var(--topbar-bg);backdrop-filter:blur(10px);position:sticky;top:0;z-index:40}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.sec-pill{padding:5px 11px;border-radius:9px;background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-link,.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--line-strong);background:var(--btn-bg);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.nav-link:hover,.btn:hover{background:var(--btn-hover);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,#0d9488,#0284c7);border-color:transparent;color:#fff;font-weight:700}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+
+/* 5-Stage Discovery Stepper */
+.stage-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 22px 8px}
+.stage-tab{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s,transform .1s}
+.stage-tab:hover{border-color:var(--accent)}
+.stage-tab.active{border-color:var(--accent);background:var(--surface-tint);box-shadow:0 0 0 2px var(--accent-soft)}
+.stage-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--surface-soft);border:1px solid var(--line-strong);color:var(--ink);flex:none}
+.stage-tab.active .stage-num{background:var(--accent);border-color:var(--accent);color:#fff}
+.stage-tab.done .stage-num{background:var(--good);border-color:var(--good);color:#fff}
+.stage-meta{min-width:0}
+.stage-meta b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Main Workspace Grid */
+.workspace{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(350px,430px);gap:16px;padding:8px 22px 28px;align-items:start}
+.main-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.side-col{display:flex;flex-direction:column;gap:14px;min-width:0;position:sticky;top:72px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--surface-soft);flex-wrap:wrap}
+.card-head h2{margin:0;font-size:15.5px;font-weight:750;display:flex;align-items:center;gap:8px}
+
+/* Clean Minimal Stage Header + Collapsible POEE */
+.mission-box{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mission-q{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.mission-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.poee-details{border-top:1px dashed var(--line);padding-top:9px}
+.poee-details>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--accent-ink);user-select:none}
+.poee-details>summary::-webkit-details-marker{display:none}
+.poee-details>summary::before{content:"▸";font-size:13px;transition:transform .15s}
+.poee-details[open]>summary::before{transform:rotate(90deg)}
+.poee-body{margin-top:9px}
+.poee-prompt{font-size:14px;font-weight:650;color:var(--ink)}
+.poee-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.poee-choice{padding:7px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--btn-bg);font-size:13.5px;font-weight:600;cursor:pointer}
+.poee-choice.selected{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.poee-explain{display:flex;gap:8px;margin-top:9px}
+.poee-explain input{flex:1;min-width:0;padding:8px 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--input-bg);font-size:14px;outline:none}
+.poee-explain input:focus{border-color:var(--accent)}
+.poee-feedback{font-size:14px;padding:9px 12px;border-radius:9px;background:rgba(5,150,105,.11);border:1px solid rgba(5,150,105,.35);color:var(--ink);margin-top:8px;display:none}
+.poee-feedback.show{display:block}
+.poee-feedback.hint{background:rgba(217,119,6,.11);border-color:rgba(217,119,6,.38)}
+
+/* Canvas Stage */
+.canvas-wrap{position:relative;padding:10px;background:#050d18}
+#cellCanvas{display:block;width:100%;aspect-ratio:960/432;border-radius:10px;cursor:pointer;background:#050d18}
+.canvas-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--line);background:var(--surface-soft)}
+.legend-strip{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:600}
+.leg-item{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Concise 1-Line Layer Inspector */
+.layer-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface-tint);font-size:14px}
+.layer-info b{color:var(--accent-ink)}
+.layer-eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:700;color:var(--eq-ink);background:var(--eq-bg);padding:4px 10px;border-radius:7px;border:1px solid var(--eq-brd);white-space:nowrap}
+
+/* Live KPI Metrics */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.kpi{background:var(--surface-soft);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.kpi .k{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:3px;line-height:1.2}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpi.eff .v{color:var(--good)}
+.kpi.jsc .v{color:var(--blue)}
+.kpi.voc .v{color:var(--amber)}
+.kpi.rec .v{color:var(--bad)}
+
+/* Controls Grid */
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:14px 16px}
+.ctl-group{background:var(--surface-soft);border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:flex;flex-direction:column;gap:11px}
+.ctl-group.focused-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 20px;align-items:center}
+.ctl-group.focused-row>h3{grid-column:1/-1}
+.ctl-group[hidden],[hidden]{display:none!important}
+.ctl-group h3{margin:0;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);font-weight:800}
+.ctl{display:flex;flex-direction:column;gap:5px}
+.ctl-label{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.ctl-label strong{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px}
+.ctl input[type=range]{width:100%;height:6px;accent-color:var(--accent);margin:2px 0;cursor:pointer}
+.ctl-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.tog-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:650}
+.switch input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.preset-strip{display:flex;gap:7px;flex-wrap:wrap}
+
+/* Secondary Visualizers (Band Hill / Loss Breakdown / J-V) */
+.viz-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.viz-tab{padding:6px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:13.5px;font-weight:650;cursor:pointer}
+.viz-tab.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.viz-body{padding:12px 16px 16px}
+#auxCanvas{display:block;width:100%;height:215px;border-radius:10px;border:1px solid var(--line)}
+
+/* AI Coach Sidebar */
+.ai-card{display:flex;flex-direction:column;height:calc(100vh - 96px);min-height:560px;max-height:860px}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
+.ai-badge.offline{background:var(--eq-bg);color:var(--eq-ink);border-color:var(--eq-brd)}
+.ai-cfg{display:none;flex-direction:column;gap:9px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface-soft);font-size:13.5px}
+.ai-cfg.show{display:flex}
+.ai-cfg label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.ai-cfg input,.ai-cfg select{padding:8px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--ink);font-size:13.5px}
+.ai-prompts{display:flex;flex-direction:column;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-soft)}
+.ai-prompts-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-prompts-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ai-more-btn{padding:2px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--btn-bg);color:var(--accent-ink);font-size:12px;font-weight:700;cursor:pointer}
+.ai-more-btn:hover{background:var(--btn-hover);border-color:var(--accent)}
+.ai-chip-list{display:flex;gap:6px;flex-wrap:wrap}
+.ai-chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--btn-bg);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:background .14s,border-color .14s}
+.ai-chip:hover{background:var(--btn-hover);border-color:var(--accent);color:var(--accent-ink)}
+.ai-chip.demo{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.ai-chip.quiz{border-style:dashed;border-color:var(--amber);color:var(--eq-ink);background:var(--eq-bg)}
+.ai-chip-more{display:none;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.ai-chip-more.show{display:flex}
+.ai-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.msg{padding:11px 14px;border-radius:12px;font-size:14.5px;line-height:1.6;max-width:96%;overflow-wrap:anywhere}
+.msg p{margin:0 0 8px}
+.msg p:last-child{margin-bottom:0}
+.msg strong{font-weight:750}
+.msg code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--accent-soft);padding:1px 6px;border-radius:5px;color:var(--accent-ink)}
+.msg ul{margin:5px 0 8px;padding-left:20px}
+.msg li{margin:3px 0}
+.msg .katex{font-size:1.05em}
+.msg .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.math-inline{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-weight:600;padding:0 1px;white-space:nowrap}
+.math-block{display:block;text-align:center;margin:8px 0;padding:7px 10px;border-radius:8px;background:var(--surface-soft);font-family:'Cambria Math','STIX Two Math',Georgia,serif}
+.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.88em;line-height:1.1;margin:0 2px}
+.m-frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px 1px}
+.m-frac>span:last-child{padding:1px 3px 0}
+
+/* Animated AI Thinking Indicator */
+.ai-thinking{display:flex;align-items:center;gap:10px;padding:3px 2px}
+.ai-orbit{position:relative;width:24px;height:24px;flex:none}
+.ai-orbit::before{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(13,148,136,.22);border-top-color:#0d9488;border-right-color:#f59e0b;animation:aiSpin .9s linear infinite}
+.ai-orbit::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,#fde047,#f59e0b);box-shadow:0 0 8px rgba(245,158,11,.7);animation:aiPulse 1.2s ease-in-out infinite}
+.ai-think-text{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;background:linear-gradient(90deg,#0284c7,#0d9488,#d97706,#0284c7);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aiShimmer 2.2s linear infinite}
+html[data-theme="dark"] .ai-think-text{background:linear-gradient(90deg,#93c5fd,#5eead4,#fde68a,#93c5fd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.ai-dots{display:inline-flex;align-items:center;gap:4px}
+.ai-dots i{width:5px;height:5px;border-radius:50%;background:#0d9488;display:inline-block;animation:aiBounce 1.15s ease-in-out infinite}
+.ai-dots i:nth-child(2){animation-delay:.16s;background:#3b82f6}
+.ai-dots i:nth-child(3){animation-delay:.32s;background:#f59e0b}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+@keyframes aiPulse{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.15);opacity:1}}
+@keyframes aiShimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes aiBounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+.msg.u{align-self:flex-end;background:var(--msg-u);border:1px solid var(--msg-u-brd);color:var(--ink)}
+.msg.a{align-self:flex-start;background:var(--msg-a);border:1px solid var(--line);color:var(--ink)}
+.msg.sys{align-self:stretch;background:var(--msg-sys);border:1px dashed var(--line-strong);color:var(--msg-sys-ink);font-size:13px}
+.action-pill{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 10px;border-radius:7px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:700}
+.ai-input{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--line);background:var(--surface-soft)}
+.ai-input input{flex:1;min-width:0;padding:9px 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--input-bg);outline:none;font-size:14px}
+.ai-input input:focus{border-color:var(--accent)}
+
+/* Responsive */
+@media (max-width:1160px){
+  .workspace{grid-template-columns:1fr}
+  .side-col{position:static}
+  .ai-card{height:540px}
+}
+@media (max-width:860px){
+  .stage-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.stage-task{flex-basis:100%;margin:.3rem 0;color:var(--ink)}.mission-actions{flex-wrap:wrap}.poee-explain,.verification{display:grid;gap:.6rem}.poee-explain label,.verification label{display:grid;gap:.25rem;font-weight:600}.verification{padding:.75rem}.verification textarea,.poee-explain textarea,.poee-explain input{width:100%;box-sizing:border-box;padding:.55rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;font:inherit}#saveStatus{display:block;margin-top:.4rem}
+.poee-body .poee-prompt{font-size:1.05rem;line-height:1.5;font-weight:700}
+.poee-choice{font-size:1rem;min-height:44px;color:var(--ink);border-radius:8px}
+.poee-choice.selected{background:#075668;color:white;border-color:#075668;font-weight:750}
+#predictionStatus{margin:.45rem 0 1rem;font-size:.95rem;font-weight:650;color:var(--ink)}
+.response-field label{font-size:1.05rem;font-weight:750}
+.response-field p{margin:.2rem 0 .45rem;color:var(--muted);font-size:.95rem;line-height:1.5}
+.poee-explain .response-field textarea{display:block;width:100%;min-height:5rem;padding:.65rem .8rem;border:1.5px solid #718399;border-radius:7px;color:var(--ink);background:var(--input-bg);font:400 1rem/1.5 system-ui;resize:vertical}
+.poee-choice:focus-visible,.response-field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#btnCheckPOEE{justify-self:start;min-height:44px;font-size:1rem}
+.msg[data-display-time]::after{content:attr(data-display-time);display:block;margin-top:.4rem;font-size:.75rem;color:var(--muted)}#fileStatus{display:block}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="sec-pill">6.1.2</span>
+    <h1>Solar Cell Physics &amp; AI Lab</h1>
+  </div>
+  <nav class="nav-actions">
+    <a class="nav-link" href="6.1_Solar_Cells_Chapter.html#student-ai-project">← Chapter</a>
+    <a class="nav-link" href="6.3_Student_1Day_Physics_Guide.html">Student Guide</a>
+    <button class="btn" id="btnTheme" title="Switch Bright / Dark mode">🌙 Dark</button>
+    <button class="btn primary" id="saveJson">Save notebook as… (.json)</button> <button class="btn" id="loadJson">Load notebook (.json)</button><input id="notebookFile" type="file" accept=".json,application/json" hidden>
+  </nav>
+</header>
+
+<section class="stage-bar" id="stageBar" aria-label="1-Day Discovery Stages"></section>
+
+<main class="workspace">
+  <div class="main-col">
+    <!-- Clean Focused Stage Header + Collapsible Check -->
+    <section class="card">
+      <div class="mission-box" id="missionBox">
+        <div class="mission-top">
+          <div><div class="mission-q" id="missionQ"></div><p id="stageTask" class="stage-task"></p></div>
+          <div class="mission-actions">
+            <button class="btn sm" id="btnLogStep" title="Record J, V, η and η at MPP for this upgrade step in your notebook" hidden>📸 Log Step</button>
+            <button class="btn sm" id="btnLoadStagePreset" title="Reset this stage's starting view">↺ Reset Stage</button>
+            <button class="btn sm primary" id="btnAskStageAI">✨ AI Demo</button>
+          </div>
+        </div>
+        <details open class="poee-details" id="poeeDetails">
+          <summary id="poeeSummary">Predict &amp; Check Understanding</summary>
+          <div class="poee-body">
+            <div class="poee-prompt" id="poeePrompt"></div>
+            <div class="poee-pills" id="poeeChoices" role="group" aria-labelledby="poeePrompt"></div>
+            <p id="predictionStatus" aria-live="polite"></p>
+            <div class="poee-explain">
+              <div class="response-field">
+                <label for="observeInput">Record your observations</label>
+                <p id="observeHint"></p>
+                <textarea id="observeInput" rows="3" aria-describedby="observeHint"></textarea>
+              </div>
+              <div class="response-field">
+                <label for="poeeInput">Explain your result</label>
+                <p id="explainHint"></p>
+                <textarea id="poeeInput" rows="3" aria-describedby="explainHint"></textarea>
+              </div>
+              <button class="btn sm primary" id="btnCheckPOEE">Submit checkpoint</button>
+            </div>
+            <div class="poee-feedback" id="poeeFeedback"></div>
+          </div>
+        </details>
+        <details class="poee-details" id="verifyPanel" hidden><summary>Capstone · Verify a coach claim</summary><div class="verification"><label>Coach claim<textarea id="verify0" rows="2"></textarea></label><label>Test performed<textarea id="verify1" rows="2"></textarea></label><label>Measured result<textarea id="verify2" rows="2"></textarea></label><label>Student conclusion<textarea id="verify3" rows="2"></textarea></label></div></details>
+        <small id="saveStatus" role="status"></small><small id="fileStatus" role="status"></small>
+      </div>
+    </section>
+
+    <!-- Animated Cross-Section (Figure 6.1.2) -->
+    <section class="card">
+      <div class="card-head">
+        <h2>p–n Solar Cell Cross-Section</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn sm on" id="btnPlay">⏸ Pause</button>
+          <button class="btn sm" id="btnSlow">🐢 Slow</button>
+          <button class="btn sm on" id="btnTrails">〰 Trails</button>
+          <button class="btn sm" id="btnIons">± Ions</button>
+          <button class="btn sm" id="btnDropPair">+ 1 Pair</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="cellCanvas"></canvas>
+      </div>
+      <div class="canvas-toolbar">
+        <div class="legend-strip">
+          <span class="leg-item"><i class="dot" style="background:#f59e0b"></i>Photon</span>
+          <span class="leg-item"><i class="dot" style="background:#3b82f6"></i>Electron (e⁻)</span>
+          <span class="leg-item"><i class="dot" style="background:#ef4444"></i>Hole (h⁺)</span>
+          <span class="leg-item"><i class="dot" style="background:#fb923c"></i>Recombined</span>
+        </div>
+      </div>
+      <div class="layer-info" id="layerInfo">
+        <div><b id="layerTitle">Space-Charge Region</b> — <span id="layerDesc">Click any layer above to inspect it.</span></div>
+        <span class="layer-eq" id="layerEq">E_bi</span>
+      </div>
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi voc" id="kpiCardPhoton" hidden><div class="k">Photon Energy</div><div class="v" id="kpiPhoton">2.88 eV</div><div class="s" id="kpiPhotonSub">vs. 1.12 eV Si bandgap</div></div>
+        <div class="kpi jsc" id="kpiCardDepth" hidden><div class="k">Penetration Depth</div><div class="v" id="kpiDepth">0.2 µm</div><div class="s" id="kpiDepthSub">180 µm silicon wafer</div></div>
+        <div class="kpi eff" id="kpiCardEff"><div class="k">Efficiency (<span style="text-transform:none">η</span>)</div><div class="v" id="kpiEff">0.0%</div><div class="s" id="kpiEffSub">Power out / light in</div></div>
+        <div class="kpi jsc" id="kpiCardJ"><div class="k">Current (J)</div><div class="v" id="kpiJ">0.0 mA/cm²</div><div class="s" id="kpiJSub">Jsc: 0.0 mA/cm²</div></div>
+        <div class="kpi voc" id="kpiCardV"><div class="k">Voltage (V)</div><div class="v" id="kpiV">0.00 V</div><div class="s" id="kpiVSub">Voc: 0.00 V · P: 0 mW/cm²</div></div>
+        <div class="kpi rec" id="kpiCardCol"><div class="k">Collection Rate</div><div class="v" id="kpiCol">0%</div><div class="s" id="kpiColSub">of absorbed pairs saved</div></div>
+      </div>
+    </section>
+
+    <!-- Physics Controls (Stage-Focused) -->
+    <section class="card" id="controlsCard">
+      <div class="card-head">
+        <h2><span id="controlsTitle">Stage 1 Controls</span></h2>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <div class="preset-strip" id="presetStrip" style="padding:0">
+            <button class="btn sm" data-preset="bare" data-pstages="4">🪨 Bare Silicon (~4%)</button>
+            <button class="btn sm" data-preset="no_junction" data-pstages="2">⚡ No Junction (0%)</button>
+            <button class="btn sm" data-preset="blue_trap" data-pstages="3">🔵 Blue + Bad Top</button>
+            <button class="btn sm" data-preset="red_deep" data-pstages="3">🔴 Near-infrared + Short τ</button>
+            <button class="btn sm" data-preset="modern" data-pstages="4">🏆 Modern c-Si (&gt;20%)</button>
+          </div>
+          <button class="btn sm" id="btnAllControls" title="Show all controls across all stages">⚙ All controls</button>
+        </div>
+      </div>
+      <div class="controls-grid" id="controlsGrid">
+        <div class="ctl-group" id="grpOptics">
+          <h3>1. Sunlight &amp; Optics</h3>
+          <div class="tog-row" id="rowWhiteLight">
+            <label class="switch"><input type="checkbox" id="chkWhiteLight" checked> Full Sunlight (AM1.5G)</label>
+            <span style="font-size:13px;font-weight:600;color:var(--muted)" id="lblSpecMode">White spectrum</span>
+          </div>
+          <div class="ctl" id="ctlWavelength">
+            <div class="ctl-label"><span>Single Color (λ)</span><strong id="valLambda">650 nm · 1.91 eV</strong></div>
+            <input type="range" id="rngLambda" min="380" max="1220" step="10" value="650">
+            <div class="ctl-sub"><span>380 nm (Blue)</span><span>700 nm (Red)</span><span>1220 nm (IR)</span></div>
+          </div>
+          <div class="tog-row" id="rowARC">
+            <label class="switch"><input type="checkbox" id="chkARC" checked> Anti-Reflection (ARC)</label>
+            <span style="font-size:13px;font-weight:600;color:var(--muted)" id="lblRefl">Refl: 4%</span>
+          </div>
+          <div class="ctl" id="rowGrid">
+            <div class="ctl-label"><span>Front Metal Grid Coverage</span><strong id="valGrid">5%</strong></div>
+            <input type="range" id="rngGrid" min="1" max="22" step="1" value="5">
+            <div class="ctl-sub"><span>1% (high R_s)</span><span>5% (sweet spot)</span><span>22% (blocks light)</span></div>
+          </div>
+        </div>
+
+        <div class="ctl-group" id="grpJunction">
+          <h3>2. p–n Junction &amp; Bias</h3>
+          <div class="tog-row" id="rowJunction">
+            <label class="switch"><input type="checkbox" id="chkJunction" checked> p–n Junction (Built-In Field)</label>
+            <span style="font-size:13px;font-weight:700;color:var(--accent)" id="lblJunc">ON</span>
+          </div>
+          <div class="ctl" id="rowDoping">
+            <div class="ctl-label"><span>Base Doping (N_A)</span><strong id="valDoping">1×10¹⁶ cm⁻³</strong></div>
+            <input type="range" id="rngDoping" min="14.5" max="17.5" step="0.1" value="16.0">
+            <div class="ctl-sub"><span>Wide SCR</span><span>Balanced</span><span>Narrow SCR</span></div>
+          </div>
+          <div class="ctl" id="rowBias">
+            <div class="ctl-label"><span>Operating Voltage (V)</span><strong id="valBias">0.55 V</strong></div>
+            <input type="range" id="rngBias" min="0" max="0.72" step="0.01" value="0.55">
+            <div class="ctl-sub"><span>0 V (Jsc)</span><span>V_mp</span><span>V_oc</span></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:2px" id="rowMPP">
+            <button class="btn sm" id="btnSetMPP" style="flex:1;justify-content:center">⚡ Jump to Max Power (MPP)</button>
+          </div>
+        </div>
+
+        <div class="ctl-group" id="grpRecomb">
+          <h3>3. Recombination &amp; Quality</h3>
+          <div class="ctl" id="rowTau">
+            <div class="ctl-label"><span>Crystal Lifetime (τ_n)</span><strong id="valTau">120 µs · L_n = 550 µm</strong></div>
+            <input type="range" id="rngTau" min="0" max="100" step="1" value="72">
+            <div class="ctl-sub"><span>Defective</span><span>Solar-grade Si</span></div>
+          </div>
+          <div class="ctl" id="rowPass">
+            <div class="ctl-label"><span>Front Passivation</span><strong id="valPass">Good (low S)</strong></div>
+            <input type="range" id="rngPass" min="0" max="100" step="1" value="82">
+            <div class="ctl-sub"><span>Trappy surface</span><span>Passivated</span></div>
+          </div>
+          <div class="tog-row" id="rowBSF">
+            <label class="switch"><input type="checkbox" id="chkBSF" checked> Rear BSF (Electron Mirror)</label>
+            <span style="font-size:13px;font-weight:700;color:var(--good)" id="lblBSF">Active</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linked Physics Visualizer (Stage-Focused) -->
+    <section class="card" id="auxCard">
+      <div class="card-head">
+        <h2 id="auxTitle">Linked Physics View</h2>
+        <div class="viz-tabs" id="vizTabs">
+          <button class="viz-tab active" data-viz="bands">⛰ Energy Band Hill</button>
+          <button class="viz-tab" data-viz="losses">📊 Loss Breakdown</button>
+          <button class="viz-tab" data-viz="jv">📈 J–V &amp; Power</button>
+        </div>
+      </div>
+      <div class="viz-body">
+        <canvas id="auxCanvas"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <!-- Right Column: Google Gemini AI Physics Coach -->
+  <aside class="side-col">
+    <section class="card ai-card">
+      <div class="card-head">
+        <h2>✨ AI Physics Coach</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="ai-badge offline" id="aiModeBadge">Offline Coach</span>
+          <button class="btn sm" id="btnAICfg">⚙ API Key</button>
+        </div>
+      </div>
+      <div class="ai-cfg" id="aiCfg">
+        <div style="color:var(--muted);font-size:13px;line-height:1.45">
+          Add your <b>Google Gemini API key</b> for live AI coaching &amp; interactive demos (or use Offline Coach).
+        </div>
+        <label>Google Gemini API Key (stored only in this browser tab)
+          <input type="password" id="geminiKey" placeholder="AIzaSy...">
+        </label>
+        <label>Gemini Model
+          <div style="display:flex;gap:6px">
+            <select id="geminiModel" style="flex:1;min-width:0">
+              <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Fast &amp; Recommended)</option>
+              <option value="gemini-3.8-pro">gemini-3.8-pro (Deep Reasoning)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Legacy)</option>
+            </select>
+            <button class="btn sm" id="btnFetchModels" type="button" title="Load available Gemini models for your API key">↻ Models</button>
+          </div>
+        </label>
+        <label>Response Speed
+          <select id="aiSpeed">
+            <option value="fast" selected>⚡ Fast — low thinking, streamed (recommended)</option>
+            <option value="deep">🧠 Deep — model's full thinking (slower)</option>
+          </select>
+        </label>
+        <div style="display:flex;gap:6px;justify-content:flex-end">
+          <button class="btn sm" id="btnClearKey">Clear Key</button>
+          <button class="btn sm primary" id="btnSaveKey">Save &amp; Connect</button>
+        </div>
+      </div>
+
+      <div class="ai-prompts" id="aiPrompts">
+        <button class="ai-chip" data-q="Explain in simple terms what is happening inside the solar cell right now.">Explain current view</button>
+        <button class="ai-chip" data-q="Demonstrate why a solar cell needs a p-n junction and built-in electric field.">Demo: Why p–n junction?</button>
+        <button class="ai-chip" data-q="Demonstrate the difference between blue light (420 nm) and near-infrared light (900 nm) inside silicon.">Demo: Blue vs. near-infrared light</button>
+        <button class="ai-chip" data-q="Show me why poor front passivation hurts blue light and how ARC helps.">Demo: Front surface loss</button>
+        <button class="ai-chip" data-q="What single upgrade will boost my current solar cell efficiency the most right now?">How to boost η?</button>
+      </div>
+
+      <div class="ai-log" id="aiLog"></div>
+
+      <div class="ai-input">
+        <input type="text" id="aiInput" placeholder="Ask anything about the animation or say 'Show me...'">
+        <button class="btn primary" id="aiSend">Send</button>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ==================== 1. STATE & CONSTANTS ==================== */
+const S = {
+  whiteLight: true,
+  lambda: 650,        // nm (monochromatic mode)
+  arc: true,
+  gridPct: 5,         // 1..22 % front metal finger coverage
+  junction: true,     // p-n junction ON vs plain Si slab
+  logNA: 16.0,        // log10(cm^-3)
+  bias: 0.55,         // V
+  tauSlider: 72,      // 0..100 -> 1 us .. 500 us
+  passSlider: 82,     // 0..100 -> front surface passivation quality
+  bsf: true,          // Rear Back-Surface Field
+  playing: true,
+  slowMo: false,
+  showTrails: true,
+  showIons: false,
+  selectedLayer: 'scr',
+  highlightUntil: 0,
+  vizTab: 'bands',
+  stage: 0
+};
+
+const POEE_STATE = [
+  { choice: '', note: '', done: false, feedback: '' },
+  { choice: '', note: '', done: false, feedback: '' },
+  { choice: '', note: '', done: false, feedback: '' },
+  { choice: '', note: '', done: false, feedback: '' },
+  { choice: '', note: '', done: false, feedback: '' }
+];
+
+const STAGES = [
+  {
+    id: 0, short: 'Meet the Layers',
+    question: 'Stage 1: What does each layer do, and why is the top contact a grid?',
+    task: "Compare 5% and 22% grid coverage. Watch the shadow and record short-circuit current density (Jsc).",
+    poeeQ: "When grid coverage increases from 5% to 22%, how will Jsc change?",
+    choices: ["Increase","Decrease","Stay the same"],
+    preset: { whiteLight: true, arc: true, gridPct: 5, junction: true, logNA: 16.0, bias: 0.52, tauSlider: 75, passSlider: 85, bsf: true, selectedLayer: 'grid' },
+    aiDemo: 'Walk a complete beginner through the layers of this solar cell cross-section, focusing on why the front metal contact is a grid rather than a solid sheet.'
+  },
+  {
+    id: 1, short: 'Light → Charges',
+    question: 'Stage 2: Why do 420, 900, and 1180 nm photons behave differently in silicon?',
+    task: "Compare 420, 900 and 1180 nm. Record photon energy and where absorption occurs.",
+    poeeQ: "At which wavelength will photons have too little energy to generate electron–hole pairs?",
+    choices: ["420 nm","900 nm","1180 nm"],
+    preset: { whiteLight: false, lambda: 430, arc: true, gridPct: 5, junction: true, logNA: 16.0, bias: 0.0, tauSlider: 80, passSlider: 85, bsf: true, selectedLayer: 'base' },
+    aiDemo: 'Demonstrate how photon wavelength controls penetration depth and why photons with energy below silicon bandgap 1.12 eV pass through.'
+  },
+  {
+    id: 2, short: 'p–n Separator',
+    question: 'Stage 3: Why does silicon need a p–n junction to produce electricity?',
+    task: "Compare the junction off and on at zero bias. Release a pair at the same depth and record Jsc.",
+    poeeQ: "How will Jsc change when you enable the junction at zero bias?",
+    choices: ["Increase","Decrease","Stay the same"],
+    preset: { whiteLight: true, arc: true, gridPct: 5, junction: false, logNA: 16.0, bias: 0.0, tauSlider: 70, passSlider: 80, bsf: true, showIons: true, vizTab: 'bands', selectedLayer: 'scr' },
+    aiDemo: 'Demonstrate why plain silicon without a p-n junction produces zero current, then explain how the space-charge region built-in electric field separates electrons and holes.'
+  },
+  {
+    id: 3, short: 'Beat Recombination',
+    question: 'Stage 4: How do ARC, Passivation, Lifetime, and BSF rescue lost carriers?',
+    task: "Use Near-infrared + Short τ. Compare the rear loss with the back-surface field off and on.",
+    poeeQ: "How will enabling the rear back-surface field change the rear recombination loss?",
+    choices: ["Increase","Decrease","Stay the same"],
+    preset: { whiteLight: false, lambda: 920, arc: true, gridPct: 5, junction: true, logNA: 16.0, bias: 0.0, tauSlider: 40, passSlider: 80, bsf: false, vizTab: 'losses', selectedLayer: 'bsf' },
+    aiDemo: 'Demonstrate how near-infrared-generated photons create electrons near the rear contact, and how crystal lifetime and the Rear BSF rescue them from recombining.'
+  },
+  {
+    id: 4, short: 'Build a >20% Cell',
+    question: 'Stage 5 Capstone: Upgrade a 4% bare silicon wafer past 20% efficiency.',
+    task: "Under full sunlight, compare 5% and 1% grid coverage on the same design. Record efficiency at maximum power for each, then continue your upgrades.",
+    poeeQ: "How will reducing grid coverage from 5% to 1% change efficiency at maximum power for your design?",
+    choices: ["Increase","Decrease","Stay the same"],
+    preset: { whiteLight: true, arc: false, gridPct: 18, junction: true, logNA: 15.2, bias: 0.25, tauSlider: 18, passSlider: 15, bsf: false, vizTab: 'jv', selectedLayer: 'arc' },
+    aiDemo: 'Coach me step-by-step on upgrading this bare 4% silicon wafer past 20% efficiency without giving away all answers at once—start by identifying the single biggest loss right now.'
+  }
+];
+
+const LAYERS = {
+  sunlight: { name: 'Incident Sunlight', desc: 'Photons with E ≥ 1.12 eV (λ ≤ 1107 nm) free electrons in silicon.', eq: 'E = 1240 / λ(nm) eV' },
+  grid:     { name: 'Front Metal Grid', desc: 'Collects electrons while leaving ~95% of the top open for sunlight.', eq: 'Shadow = Grid %' },
+  arc:      { name: 'ARC + Passivation', desc: 'Cuts reflection (32% → 4%) and prevents front-surface recombination.', eq: 'R: 32% → 4%' },
+  emitter:  { name: 'n⁺ Emitter', desc: 'Thin electron-rich top layer guiding collected electrons to the grid.', eq: 'N_D ≈ 10¹⁹ cm⁻³' },
+  scr:      { name: 'Space-Charge Region', desc: 'Built-in electric field sweeps electrons UP and holes DOWN.', eq: 'E_bi: e⁻ ↑ · h⁺ ↓' },
+  base:     { name: 'p-Type Base', desc: 'Main absorber (~180 µm); minority electrons diffuse up toward the junction.', eq: 'L_n = √(D_n · τ_n)' },
+  bsf:      { name: 'p⁺ Back-Surface Field (BSF)', desc: 'Thin heavily doped p⁺ layer whose energy step mirrors stray electrons back up toward the junction.', eq: 'p⁺ BSF reflects e⁻' },
+  rear:     { name: 'Rear Metal Contact', desc: 'Collects holes (majority carriers in the p-base) and closes the external circuit.', eq: 'h⁺ → rear (+)' }
+};
+
+/* ==================== 2. REALISTIC c-Si PHYSICS ENGINE ==================== */
+// Silicon absorption coefficient alpha(lambda) in cm^-1 (380..1220 nm)
+const SI_ALPHA = [
+  [380, 1.8e5], [400, 9.5e4], [430, 4.8e4], [460, 2.8e4], [500, 1.3e4],
+  [550, 7.2e3], [600, 4.4e3], [650, 2.9e3], [700, 1.9e3], [750, 1.25e3],
+  [800, 820],   [850, 520],   [900, 310],   [950, 165],   [1000, 68],
+  [1050, 19],   [1100, 3.2],  [1120, 0.4],  [1160, 0.02], [1220, 0.001]
+];
+// Coarse AM1.5G photon flux weights (normalized for 380..1200 nm)
+const AM15_BINS = [
+  { l: 400, w: 0.045 }, { l: 460, w: 0.082 }, { l: 520, w: 0.100 },
+  { l: 580, w: 0.110 }, { l: 650, w: 0.118 }, { l: 730, w: 0.112 },
+  { l: 820, w: 0.105 }, { l: 910, w: 0.090 }, { l: 1000, w: 0.088 },
+  { l: 1080, w: 0.065 }, { l: 1160, w: 0.085 }
+];
+
+function alphaSi(nm) {
+  if (nm <= SI_ALPHA[0][0]) return SI_ALPHA[0][1];
+  if (nm >= SI_ALPHA[SI_ALPHA.length - 1][0]) return SI_ALPHA[SI_ALPHA.length - 1][1];
+  for (let i = 0; i < SI_ALPHA.length - 1; i++) {
+    const [l0, a0] = SI_ALPHA[i], [l1, a1] = SI_ALPHA[i + 1];
+    if (nm >= l0 && nm <= l1) {
+      const t = (nm - l0) / (l1 - l0);
+      return Math.exp(Math.log(a0) * (1 - t) + Math.log(a1) * t);
+    }
+  }
+  return 100;
+}
+
+function wavelengthToRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 380) { r = 0.55; b = 0.95; }
+  else if (nm < 440) { r = -(nm - 440) / 60; b = 1; }
+  else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+  else if (nm < 510) { g = 1; b = -(nm - 510) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+  else if (nm < 645) { r = 1; g = -(nm - 645) / 65; }
+  else if (nm <= 760) { r = 1; }
+  else { r = 0.85; g = 0.28; b = 0.32; } // IR visual representation
+  const alpha = nm > 1107 ? 0.55 : 0.95;
+  return `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${alpha})`;
+}
+
+function tauMicroseconds() {
+  // 0..100 -> 1.5 us .. 500 us (log scale)
+  return 1.5 * Math.pow(500 / 1.5, S.tauSlider / 100);
+}
+
+let P = {}; // computed physics snapshot
+
+function computePhysics() {
+  const Eg = 1.12; // eV
+  const tauUs = tauMicroseconds();
+  const Dn = 25; // cm^2/s typical electron diffusivity in p-Si
+  const LnUm = Math.sqrt(Dn * tauUs * 1e-6) * 1e4; // um
+  const waferUm = 180;
+  const NA = Math.pow(10, S.logNA);
+  const ND = 1e19;
+  const ni = 1e10;
+  const Vt = 0.02585;
+  const Vbi = S.junction ? Math.min(0.95, Vt * Math.log((NA * ND) / (ni * ni))) : 0;
+  const Vact = S.junction ? Math.min(S.bias, Math.max(0, Vbi - 0.05)) : 0;
+  // Depletion width in um (scaled nicely for visual clarity, exact sqrt dependence)
+  const epsSi = 11.7 * 8.854e-14; // F/cm
+  const q = 1.602e-19;
+  const Wcm = S.junction ? Math.sqrt((2 * epsSi / q) * (1 / NA + 1 / ND) * Math.max(0.05, Vbi - Vact)) : 0;
+  const Wum = Wcm * 1e4;
+
+  const refl = S.arc ? 0.04 : 0.32;
+  const shade = S.gridPct / 100;
+  const opticalIn = (1 - shade) * (1 - refl);
+
+  // Collection probability vs depth (normalized fraction 0..1 of wafer thickness)
+  // Top emitter (0..0.04): hurt by poor front passivation
+  // SCR (0.04..scrFrac): ~1.0 when junction is ON
+  // Base (scrFrac..1.0): exp(-(x - x_scr)/Ln) boosted near rear when BSF is ON
+  const passEff = 0.38 + 0.61 * (S.passSlider / 100); // 0.38..0.99
+
+  function eqeAt(nm) {
+    if (!S.junction) {
+      // No separator: every absorbed pair is eventually lost (fractions of incident photons, scaled by light that enters)
+      const absJ = nm <= 1110 ? 0.85 : 0.02;
+      const lostJ = opticalIn * absJ;
+      return { eqe: 0, abs: absJ, iqe: 0, frontLoss: lostJ * 0.1, bulkLoss: lostJ * 0.8, rearLoss: lostJ * 0.1 };
+    }
+    const Eph = 1240 / nm;
+    if (Eph < Eg) return { eqe: 0, abs: 0, frontLoss: 0, bulkLoss: 0, rearLoss: 0 };
+    const a = alphaSi(nm); // cm^-1
+    const aUm = a * 1e-4;  // um^-1
+    // Textured ARC + rear reflector (BSF) gives realistic light-trapping path enhancement for long-wavelength red/NIR photons
+    const trapFactor = (S.arc ? 2.6 : 1.0) * (S.bsf ? 2.2 : 1.0);
+    const absFrac = 1 - Math.exp(-aUm * waferUm * trapFactor);
+    // Average absorption depth within wafer
+    const meanDepthUm = Math.min(waferUm * 0.88, (1 / Math.max(aUm, 1e-6)) * (1 - Math.exp(-aUm * waferUm) * (1 + aUm * waferUm)) / Math.max(1 - Math.exp(-aUm * waferUm), 1e-6));
+    const emitterFrac = 1 - Math.exp(-aUm * 1.2); // fraction absorbed very near front surface
+    const deepFrac = Math.max(0, 1 - emitterFrac);
+    const frontSurvival = 1 - emitterFrac * (1 - passEff);
+    const xj = Math.max(1.2, Wum);
+    const Wb = Math.max(1, waferUm - xj);                   // quasi-neutral base width (um)
+    const xb = Math.min(Wb, Math.max(0, meanDepthUm - xj)); // generation depth below the SCR edge (um)
+    const Lb = Math.max(15, LnUm);
+    // Analytic 1-D collection probability for an ideal electron mirror (S_rear = 0) and a bare ohmic
+    // rear contact (S_rear = infinity). Both rise monotonically with L_n, so better lifetime never lowers collection.
+    const fcMirror = Math.cosh((Wb - xb) / Lb) / Math.cosh(Wb / Lb);
+    const fcOhmic = Math.sinh((Wb - xb) / Lb) / Math.sinh(Wb / Lb);
+    const fcDeep = S.bsf ? 0.92 * fcMirror + 0.08 * fcOhmic : fcOhmic;
+    const bulkSurvival = fcMirror;                           // with a perfect rear, only bulk recombination remains
+    const rearPenalty = fcDeep / Math.max(fcMirror, 1e-6);   // extra loss caused by the rear contact
+    const iqe = Math.min(0.99, Math.max(0.02, frontSurvival * (emitterFrac + deepFrac * Math.min(0.99, fcDeep))));
+    const eqe = opticalIn * absFrac * iqe;
+    const absorbedTotal = opticalIn * absFrac;
+    const lost = Math.max(0, absorbedTotal - eqe);
+    const fShare = (1 - frontSurvival) / Math.max(1e-4, (1 - frontSurvival) + (1 - bulkSurvival) + (1 - rearPenalty));
+    const rShare = (1 - rearPenalty) / Math.max(1e-4, (1 - frontSurvival) + (1 - bulkSurvival) + (1 - rearPenalty));
+    const bShare = Math.max(0, 1 - fShare - rShare);
+    return { eqe, abs: absFrac, iqe, frontLoss: lost * fShare, bulkLoss: lost * bShare, rearLoss: lost * rShare };
+  }
+
+  // Integrate over AM1.5G or single wavelength
+  let Jsc = 0, eqeAvg = 0, absAvg = 0, iqeAvg = 0;
+  // Energy shares of the incident light (fractions of incident POWER, not photon counts)
+  const E = { shade: 0, refl: 0, trans: 0, front: 0, bulk: 0, rear: 0, therm: 0, gap: 0 };
+  const maxSiJsc = 48.2; // scaled so above-bandgap AM1.5G bins (~91.5% of bin weight) integrate to 43.8 mA/cm^2 ceiling
+  const MONO_JSC_MAX = 44.0; // photon flux of the single-color beam, expressed as mA/cm^2
+  const SUBGAP_POWER = 0.19; // ~19% of AM1.5G power arrives as photons below 1.12 eV (lambda > 1107 nm)
+
+  // Split one spectral slice (carrying `share` of incident power) into where its energy ends up
+  function addEnergy(r, Eph, share) {
+    E.shade += share * shade;
+    E.refl += share * (1 - shade) * refl;
+    E.trans += share * opticalIn * (1 - r.abs);
+    E.front += share * r.frontLoss;
+    E.bulk += share * r.bulkLoss;
+    E.rear += share * r.rearLoss;
+    E.therm += share * r.eqe * (1 - Eg / Eph); // excess photon energy above E_g turns into heat
+    E.gap += share * r.eqe * (Eg / Eph);       // energy the collected carriers carry at the bandgap
+  }
+
+  if (S.whiteLight) {
+    let wSum = 0, ePowAbove = 0;
+    for (const bin of AM15_BINS) if (1240 / bin.l >= Eg) ePowAbove += bin.w * (1240 / bin.l);
+    for (const bin of AM15_BINS) {
+      wSum += bin.w;
+      const r = eqeAt(bin.l);
+      const Eph = 1240 / bin.l;
+      eqeAvg += bin.w * r.eqe;
+      absAvg += bin.w * r.abs;
+      iqeAvg += bin.w * (r.iqe || 0);
+      if (Eph >= Eg) addEnergy(r, Eph, (1 - SUBGAP_POWER) * bin.w * Eph / ePowAbove);
+    }
+    // Sub-bandgap power is shaded/reflected like the rest; whatever enters passes straight through
+    E.shade += SUBGAP_POWER * shade;
+    E.refl += SUBGAP_POWER * (1 - shade) * refl;
+    E.trans += SUBGAP_POWER * opticalIn;
+    eqeAvg /= wSum; absAvg /= wSum; iqeAvg /= wSum;
+    Jsc = S.junction ? maxSiJsc * eqeAvg : 0;
+  } else {
+    const r = eqeAt(S.lambda);
+    const Eph = 1240 / S.lambda;
+    eqeAvg = r.eqe; absAvg = r.abs; iqeAvg = r.iqe || 0;
+    if (Eph >= Eg) addEnergy(r, Eph, 1);
+    else { E.shade = shade; E.refl = (1 - shade) * refl; E.trans = opticalIn; }
+    Jsc = S.junction ? MONO_JSC_MAX * eqeAvg : 0;
+  }
+  // Incident power (mW/cm^2): 1 sun for AM1.5G; for one color, the beam whose photon flux equals MONO_JSC_MAX
+  const Pin = S.whiteLight ? 100 : MONO_JSC_MAX * (1240 / S.lambda);
+
+  // Voc & Series Resistance (grid trade-off!)
+  // Low gridPct -> higher emitter sheet resistance Rs
+  const Rs = 0.25 + 6.5 / Math.pow(S.gridPct, 1.35); // Ohm*cm^2
+  const nId = 1.08;
+  // Dark saturation current J0 depends on doping, tau, passivation, BSF
+  const J0base = 1.2e-12 * Math.pow(1e16 / NA, 0.55) * Math.pow(120 / tauUs, 0.45) * (S.bsf ? 0.65 : 1.8) * (1.8 - 0.9 * (S.passSlider / 100));
+  const Voc = S.junction && Jsc > 0.2 ? Math.min(0.715, Math.max(0.32, nId * Vt * Math.log(Jsc / (J0base * 1e3) + 1))) : 0;
+
+  function currentAtV(V) {
+    if (!S.junction || Voc <= 0.01) return 0;
+    // Solve J = Jsc - J0*(exp((V + J*Rs/1000)/(n*Vt)) - 1) - (V + J*Rs/1000)/Rsh with 5 Newton steps
+    const Rsh = 1800; // Ohm*cm^2
+    let J = Math.max(0, Jsc * (1 - Math.exp((V - Voc) / (nId * Vt))));
+    for (let k = 0; k < 6; k++) {
+      const Vj = V + (J * 1e-3) * Rs;
+      const expTerm = Math.exp(Math.min(40, Vj / (nId * Vt)));
+      const f = J - (Jsc - J0base * 1e3 * (expTerm - 1) - (Vj / Rsh) * 1e3);
+      const df = 1 + J0base * Rs * expTerm / (nId * Vt) + Rs / Rsh;
+      J -= f / df;
+    }
+    return Math.max(0, Math.min(Jsc, J));
+  }
+
+  // Sweep J-V to locate MPP
+  let Vmp = 0, Jmp = 0, Pmp = 0;
+  const jvCurve = [];
+  if (S.junction && Voc > 0.05) {
+    for (let i = 0; i <= 50; i++) {
+      const v = (i / 50) * Voc;
+      const j = currentAtV(v);
+      const p = v * j;
+      jvCurve.push({ v, j, p });
+      if (p > Pmp) { Pmp = p; Vmp = v; Jmp = j; }
+    }
+  }
+
+  const Vop = S.junction ? Math.min(S.bias, Voc) : 0;
+  const Jop = currentAtV(Vop);
+  const Pop = Vop * Jop; // mW/cm^2 (100 mW/cm^2 = 1 sun)
+  const effCap = S.whiteLight ? 26.5 : 100; // practical c-Si ceiling only applies to full sunlight
+  const eff = Math.min(effCap, (Pop / Pin) * 100);
+  const effMpp = Math.min(effCap, (Pmp / Pin) * 100);
+  const FF = (Jsc > 0.1 && Voc > 0.05) ? Pmp / (Jsc * Voc) : 0;
+  // Collection efficiency of absorbed pairs at current bias
+  const biasRecombFactor = S.junction && Voc > 0.05 ? Math.max(0, Jop / Math.max(Jsc, 0.01)) : 0;
+  const colPct = S.junction ? Math.round(iqeAvg * biasRecombFactor * 100) : 0;
+
+  // Energy Loss Breakdown: every bucket is a share of incident light POWER, so they sum to 100%
+  const pctElec = Math.max(0, eff);
+  const pctVolt = Math.max(0, E.gap * 100 - pctElec); // carriers arrive with E_g but leave at qV < E_g (Voc deficit, FF, bias)
+  const rawLosses = [
+    { label: 'Useful Electricity (η)', pct: pctElec, col: '#34d399' },
+    { label: 'Grid Shading', pct: E.shade * 100, col: '#94a3b8' },
+    { label: 'Surface Reflection', pct: E.refl * 100, col: '#38bdf8' },
+    { label: 'Transmitted / Sub-gap', pct: E.trans * 100, col: '#a78bfa' },
+    { label: 'Front Recombination', pct: E.front * 100, col: '#fb7185' },
+    { label: 'Bulk Recombination', pct: E.bulk * 100, col: '#fb923c' },
+    { label: 'Rear Recombination', pct: E.rear * 100, col: '#f43f5e' },
+    { label: 'Thermalization (heat)', pct: E.therm * 100, col: '#fbbf24' },
+    { label: 'Voltage Loss (qV < E_g)', pct: pctVolt, col: '#facc15' }
+  ];
+  const lossTotal = rawLosses.reduce((a, l) => a + l.pct, 0) || 1;
+  const losses = rawLosses.map(l => ({ ...l, pct: (l.pct * 100) / lossTotal })); // guard against rounding drift
+
+  P = {
+    Eg, tauUs, LnUm, Wum, Vbi, refl, shade, Rs, Jsc, Voc, Vmp, Jmp, Pmp, FF,
+    Vop, Jop, Pop, Pin, eff, effMpp, colPct, iqeAvg, eqeAvg, absAvg, jvCurve, losses, lossTotal
+  };
+}
+
+/* ==================== 3. LIVE ANIMATED 6.1.2 CANVAS ==================== */
+const cv = document.getElementById('cellCanvas');
+const ctx = cv.getContext('2d');
+const W = 960, H = 432;
+
+function isDarkTheme() {
+  return document.documentElement.dataset.theme === 'dark';
+}
+
+function syncHiDPI(canvas, c, logicalW, logicalH) {
+  const dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  const cssW = rect.width > 20 ? rect.width : logicalW;
+  const cssH = rect.height > 20 ? rect.height : logicalH;
+  const tw = Math.max(Math.round(logicalW * 2), Math.round(cssW * dpr));
+  const th = Math.max(Math.round(logicalH * 2), Math.round(cssH * dpr));
+  if (canvas.width !== tw || canvas.height !== th) {
+    canvas.width = tw;
+    canvas.height = th;
+  }
+  c.setTransform(tw / logicalW, 0, 0, th / logicalH, 0, 0);
+  c.imageSmoothingEnabled = true;
+}
+
+// Geometry matching uploaded Figure 6.1.2
+const GEO = {
+  x0: 84, x1: 884,
+  skyTop: 34,
+  arcY: 112, arcH: 28,
+  emY: 140,  emH: 50,
+  scrY: 190, scrH: 64,  // dynamic around this
+  baseY: 254, baseH: 134,
+  rearY: 388, rearH: 32
+};
+
+function currentGeo() {
+  // SCR thickness scales smoothly with Wum
+  const scrH = S.junction ? Math.max(30, Math.min(92, 26 + P.Wum * 120)) : 0;
+  const emH = 48;
+  const scrY = GEO.emY + emH;
+  const baseY = scrY + scrH;
+  const baseH = GEO.rearY - baseY;
+  return { ...GEO, emH, scrY, scrH, baseY, baseH };
+}
+
+function gridFingers() {
+  const n = Math.max(2, Math.min(8, Math.round(2 + (S.gridPct / 22) * 6)));
+  const totalW = GEO.x1 - GEO.x0;
+  const fingerW = totalW * (S.gridPct / 100) / n;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const cx = GEO.x0 + ((i + 0.5) / n) * totalW;
+    out.push({ x: cx - fingerW / 2, y: GEO.arcY - 12, w: fingerW, h: 17, cx });
+  }
+  return out;
+}
+
+// Particle pools
+const photons = [];
+const carriers = []; // { kind:'e'|'h', x, y, vx, vy, age, life, state:'move'|'collected'|'dead', trail:[] }
+const flashes = [];  // { x, y, age, col, text }
+let stats = { collected: 0, recombined: 0, reflected: 0, transmitted: 0 };
+let spawnAcc = 0, animTime = 0, hoverLayer = null;
+
+function spawnPhoton() {
+  const nm = S.whiteLight
+    ? AM15_BINS[Math.floor(Math.random() * AM15_BINS.length)].l + (Math.random() - 0.5) * 40
+    : S.lambda;
+  const x = GEO.x0 + 26 + Math.random() * (GEO.x1 - GEO.x0 - 52);
+  const g = currentGeo();
+  const fingers = gridFingers();
+  const hitsGrid = fingers.some(f => x >= f.x && x <= f.x + f.w);
+  const reflProb = S.arc ? 0.04 : 0.32;
+  const reflected = !hitsGrid && Math.random() < reflProb;
+  const Eph = 1240 / nm;
+  const aUm = alphaSi(nm) * 1e-4; // um^-1
+  const waferUm = 180;
+  let targetY = GEO.rearY + 38; // transmitted
+  let absorbed = false;
+  if (!hitsGrid && !reflected && Eph >= P.Eg) {
+    const depthUm = -Math.log(Math.max(1e-4, Math.random())) / Math.max(aUm, 1e-6);
+    if (depthUm < waferUm) {
+      absorbed = true;
+      // Nonlinear visual mapping so shallow emitter absorption & deep base absorption both look crisp
+      const frac = Math.pow(depthUm / waferUm, 0.52);
+      targetY = GEO.emY + 6 + frac * (GEO.rearY - GEO.emY - 14);
+    }
+  }
+  photons.push({
+    x, y: GEO.skyTop + 6, vy: 220 + Math.random() * 50, vx: 0,
+    nm, col: wavelengthToRGB(nm),
+    hitsGrid, reflected, absorbed, targetY, bouncing: false, done: false
+  });
+}
+
+let pairOrigin = null;
+function spawnPairAt(x, y, highlighted = false) {
+  if (highlighted) pairOrigin = {x, y, until: animTime + 3};
+  const baseLife = 1.1 + (S.tauSlider / 100) * 5.2;
+  // At high forward bias approaching Voc, injection/recombination probability rises
+  const biasFactor = S.junction && P.Voc > 0.05 ? Math.max(0.22, 1 - 0.78 * Math.pow(S.bias / P.Voc, 3)) : 0.38;
+  const life = baseLife * biasFactor * (0.65 + Math.random() * 0.7);
+  carriers.push(
+    { kind: 'e', x, y: y - 2, vx: (Math.random() - 0.5) * 45, vy: (Math.random() - 0.5) * 45, age: 0, life, trail: [{ x, y }], hi: highlighted },
+    { kind: 'h', x, y: y + 2, vx: (Math.random() - 0.5) * 35, vy: (Math.random() - 0.5) * 35, age: 0, life: life * 1.15, trail: [{ x, y }], hi: highlighted }
+  );
+  flashes.push({ x, y, age: 0, maxAge: 0.45, col: '#fef08a', r: highlighted ? 18 : 11, text: highlighted ? 'e⁻/h⁺ pair!' : '' });
+}
+
+function updateSim(dt) {
+  const speed = S.slowMo ? 0.32 : 1.0;
+  const step = dt * speed;
+  animTime += step;
+  const g = currentGeo();
+  const fingers = gridFingers();
+
+  // Spawn photons steadily
+  spawnAcc += step * 8.5;
+  while (spawnAcc >= 1) {
+    spawnAcc -= 1;
+    if (photons.length < 48) spawnPhoton();
+  }
+
+  // Update photons
+  for (let i = photons.length - 1; i >= 0; i--) {
+    const ph = photons[i];
+    ph.x += ph.vx * step;
+    ph.y += ph.vy * step;
+    if (!ph.bouncing && ph.y >= GEO.arcY - 2) {
+      if (ph.hitsGrid || ph.reflected) {
+        ph.bouncing = true;
+        ph.vy = -170;
+        ph.vx = (Math.random() < 0.5 ? -1 : 1) * (80 + Math.random() * 60);
+        stats.reflected++;
+        flashes.push({ x: ph.x, y: GEO.arcY, age: 0, maxAge: 0.4, col: ph.hitsGrid ? '#94a3b8' : '#38bdf8', r: 9, text: ph.hitsGrid ? 'Blocked' : 'Reflected' });
+      }
+    }
+    if (!ph.bouncing && ph.absorbed && ph.y >= ph.targetY) {
+      if (carriers.length < 95) spawnPairAt(ph.x, ph.targetY, false);
+      photons.splice(i, 1);
+      continue;
+    }
+    if (!ph.bouncing && !ph.absorbed && ph.y > GEO.rearY + 26) {
+      stats.transmitted++;
+      photons.splice(i, 1);
+      continue;
+    }
+    if (ph.bouncing && ph.y < 14) {
+      photons.splice(i, 1);
+    }
+  }
+
+  // Update electrons & holes
+  for (let i = carriers.length - 1; i >= 0; i--) {
+    const c = carriers[i];
+    c.age += step;
+
+    const inEmitter = c.y < g.scrY;
+    const inSCR = S.junction && c.y >= g.scrY && c.y <= g.baseY;
+    const inBase = c.y > g.baseY;
+
+    if (!S.junction) {
+      // Plain silicon: random thermal diffusion -> rapid recombination, zero net collection
+      c.vx += (Math.random() - 0.5) * 380 * step;
+      c.vy += (Math.random() - 0.5) * 380 * step;
+      c.vx *= 0.94; c.vy *= 0.94;
+    } else if (c.kind === 'e') {
+      if (inSCR) {
+        // Strong upward drift in built-in field
+        const fieldScale = Math.max(0.25, 1 - 0.65 * (S.bias / Math.max(0.4, P.Vbi)));
+        c.vy = -210 * fieldScale;
+        c.vx *= 0.92;
+      } else if (inEmitter) {
+        // Majority carrier in n+ emitter: glide smoothly toward nearest front metal grid finger!
+        let best = fingers[0], bd = Infinity;
+        for (const f of fingers) { const d = Math.abs(f.cx - c.x); if (d < bd) { bd = d; best = f; } }
+        const dx = best.cx - c.x, dy = (GEO.arcY + 4) - c.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        c.vx = (dx / dist) * 165;
+        c.vy = (dy / dist) * 165;
+        // Front surface recombination risk if passivation is poor
+        const sRisk = (1 - S.passSlider / 100) * 1.45;
+        if (c.y < GEO.emY + 14 && Math.random() < sRisk * step) {
+          stats.recombined++;
+          flashes.push({ x: c.x, y: GEO.emY + 2, age: 0, maxAge: 0.65, col: '#fb7185', r: 13, text: 'Surface recomb.' });
+          carriers.splice(i, 1);
+          continue;
+        }
+        if (dist < 14 && c.y < GEO.emY + 14) {
+          stats.collected++;
+          flashes.push({ x: best.cx, y: GEO.arcY, age: 0, maxAge: 0.45, col: '#60a5fa', r: 10, text: 'e⁻ collected' });
+          carriers.splice(i, 1);
+          continue;
+        }
+      } else {
+        // Minority electron in p-type base: random walk + gentle concentration-gradient diffusion upward
+        c.vx += (Math.random() - 0.5) * 420 * step;
+        c.vy += ((Math.random() - 0.5) * 420 - 38) * step;
+        c.vx = Math.max(-110, Math.min(110, c.vx * 0.95));
+        c.vy = Math.max(-110, Math.min(110, c.vy * 0.95));
+      }
+    } else {
+      // Hole (h+)
+      if (inSCR) {
+        const fieldScale = Math.max(0.25, 1 - 0.65 * (S.bias / Math.max(0.4, P.Vbi)));
+        c.vy = 190 * fieldScale;
+        c.vx *= 0.92;
+      } else if (inBase) {
+        // Majority hole in p-base: drift gently toward rear contact
+        c.vy = 120 + (Math.random() - 0.5) * 30;
+        c.vx *= 0.93;
+        if (c.y >= GEO.rearY - 3) {
+          stats.collected++;
+          flashes.push({ x: c.x, y: GEO.rearY, age: 0, maxAge: 0.4, col: '#f87171', r: 9, text: '' });
+          carriers.splice(i, 1);
+          continue;
+        }
+      } else {
+        // Minority hole in n+ emitter: diffuse down toward SCR or recombine at top surface
+        c.vx += (Math.random() - 0.5) * 320 * step;
+        c.vy += ((Math.random() - 0.5) * 320 + 55) * step;
+        c.vx *= 0.93; c.vy *= 0.93;
+        const sRisk = (1 - S.passSlider / 100) * 2.1;
+        if (c.y < GEO.emY + 12 && Math.random() < sRisk * step) {
+          stats.recombined++;
+          flashes.push({ x: c.x, y: GEO.emY + 2, age: 0, maxAge: 0.65, col: '#fb7185', r: 13, text: 'Surface recomb.' });
+          carriers.splice(i, 1);
+          continue;
+        }
+      }
+    }
+
+    c.x += c.vx * step;
+    c.y += c.vy * step;
+
+    // Wall bounds
+    if (c.x < GEO.x0 + 8) { c.x = GEO.x0 + 8; c.vx = Math.abs(c.vx); }
+    if (c.x > GEO.x1 - 8) { c.x = GEO.x1 - 8; c.vx = -Math.abs(c.vx); }
+    if (c.y < GEO.emY + 4) { c.y = GEO.emY + 4; c.vy = Math.abs(c.vy) * 0.6; }
+
+    // Rear boundary for minority electrons: BSF reflects them up, no BSF = rear recombination!
+    if (c.kind === 'e' && c.y >= GEO.rearY - 5) {
+      if (S.bsf && S.junction) {
+        c.y = GEO.rearY - 7;
+        c.vy = -Math.max(70, Math.abs(c.vy));
+        flashes.push({ x: c.x, y: GEO.rearY - 4, age: 0, maxAge: 0.5, col: '#34d399', r: 11, text: 'BSF bounce!' });
+      } else {
+        stats.recombined++;
+        flashes.push({ x: c.x, y: GEO.rearY - 2, age: 0, maxAge: 0.7, col: '#f43f5e', r: 13, text: 'Rear recomb.' });
+        carriers.splice(i, 1);
+        continue;
+      }
+    }
+    if (c.kind === 'h' && c.y >= GEO.rearY - 2 && !S.junction) {
+      c.y = GEO.rearY - 4; c.vy = -Math.abs(c.vy);
+    }
+
+    // Bulk lifetime recombination
+    if (c.age >= c.life) {
+      stats.recombined++;
+      flashes.push({ x: c.x, y: c.y, age: 0, maxAge: 0.75, col: '#fb923c', r: 13, text: S.junction ? 'Bulk recomb.' : 'Recombined!' });
+      carriers.splice(i, 1);
+      continue;
+    }
+
+    if (S.showTrails) {
+      c.trail.push({ x: c.x, y: c.y });
+      if (c.trail.length > (c.hi ? 42 : 18)) c.trail.shift();
+    } else if (c.trail.length) {
+      c.trail.length = 0;
+    }
+  }
+
+  for (let i = flashes.length - 1; i >= 0; i--) {
+    flashes[i].age += step;
+    if (flashes[i].age >= flashes[i].maxAge) flashes.splice(i, 1);
+  }
+}
+
+function drawCrossSection() {
+  syncHiDPI(cv, ctx, W, H);
+  const g = currentGeo();
+  const fingers = gridFingers();
+  ctx.clearRect(0, 0, W, H);
+
+  // Dark scientific backdrop matching Figure 6.1.2
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+  bgGrad.addColorStop(0, '#040b16');
+  bgGrad.addColorStop(1, '#071324');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Title inside frame
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '700 18.5px Inter,system-ui,-apple-system,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Carrier Collection and Recombination Pathways in a p–n Junction Solar Cell', W / 2, 26);
+  ctx.textAlign = 'left';
+
+  // Sunlight header label
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '700 15px Inter,system-ui,-apple-system,sans-serif';
+  ctx.fillText(S.whiteLight ? 'sunlight (AM1.5G)' : `light (${S.lambda} nm · ${(1240 / S.lambda).toFixed(2)} eV)`, GEO.x0 + 8, 67);
+
+  // Static guide arrows for sunlight (matching Figure 6.1.2)
+  for (let i = 0; i < 4; i++) {
+    const ax = GEO.x0 + 185 + i * 155;
+    ctx.strokeStyle = S.whiteLight ? 'rgba(251,191,36,.38)' : wavelengthToRGB(S.lambda).replace(/[\d.]+\)$/, '0.5)');
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(ax, 46); ctx.lineTo(ax, 84); ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath(); ctx.moveTo(ax, 90); ctx.lineTo(ax - 5.5, 79); ctx.lineTo(ax + 5.5, 79); ctx.closePath(); ctx.fill();
+  }
+
+  const lw = GEO.x1 - GEO.x0;
+
+  // 1. ARC + Passivation layer (teal)
+  ctx.fillStyle = S.arc ? '#2b9d8f' : 'rgba(71,85,105,0.55)';
+  ctx.fillRect(GEO.x0, GEO.arcY, lw, GEO.arcH);
+  // Show surface trap X's if passivation is poor
+  if (S.passSlider < 50) {
+    ctx.strokeStyle = 'rgba(251,113,133,0.85)';
+    ctx.lineWidth = 1.8;
+    for (let x = GEO.x0 + 28; x < GEO.x1 - 20; x += 48) {
+      const y = GEO.arcY + GEO.arcH - 2;
+      ctx.beginPath(); ctx.moveTo(x - 4.5, y - 4.5); ctx.lineTo(x + 4.5, y + 4.5); ctx.moveTo(x + 4.5, y - 4.5); ctx.lineTo(x - 4.5, y + 4.5); ctx.stroke();
+    }
+  }
+  ctx.fillStyle = S.arc ? '#042f2e' : '#f1f5f9';
+  ctx.font = '700 14.5px Inter,system-ui,-apple-system,sans-serif';
+  ctx.fillText(S.arc ? 'ARC + passivation' : 'No ARC (32% reflection!) · passivation', GEO.x0 + 14, GEO.arcY + 19);
+
+  // 2. n+ Emitter (blue) or plain Si
+  ctx.fillStyle = S.junction ? '#68afff' : '#e299a4';
+  ctx.fillRect(GEO.x0, GEO.emY, lw, g.emH);
+  ctx.fillStyle = '#0b2545';
+  ctx.font = '700 16px Inter,system-ui,-apple-system,sans-serif';
+  ctx.fillText(S.junction ? 'n⁺ emitter' : 'Plain silicon (no p–n junction — no electric field!)', GEO.x0 + 14, GEO.emY + 31);
+
+  // 3. Space-Charge Region (smooth blue -> lavender -> pink gradient)
+  if (S.junction && g.scrH > 0) {
+    const scrGrad = ctx.createLinearGradient(0, g.scrY, 0, g.baseY);
+    scrGrad.addColorStop(0, '#9fc5ff');
+    scrGrad.addColorStop(0.5, '#d9defa');
+    scrGrad.addColorStop(1, '#f4c7d0');
+    ctx.fillStyle = scrGrad;
+    ctx.fillRect(GEO.x0, g.scrY, lw, g.scrH);
+
+    // Bracket on left matching Figure 6.1.2
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(GEO.x0 - 8, g.scrY + 2);
+    ctx.lineTo(GEO.x0 - 15, g.scrY + 2);
+    ctx.lineTo(GEO.x0 - 15, g.baseY - 2);
+    ctx.lineTo(GEO.x0 - 8, g.baseY - 2);
+    ctx.stroke();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 12px Inter,system-ui,-apple-system,sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('space-', GEO.x0 - 20, g.scrY + g.scrH / 2 - 8);
+    ctx.fillText('charge', GEO.x0 - 20, g.scrY + g.scrH / 2 + 6);
+    ctx.fillText('region', GEO.x0 - 20, g.scrY + g.scrH / 2 + 20);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = '700 15.5px Inter,system-ui,-apple-system,sans-serif';
+    ctx.fillText('space-charge region', GEO.x0 + 14, g.scrY + g.scrH / 2 + 5);
+
+    // Downward Built-in Electric Field arrow(s)
+    const fieldStrength = Math.max(0.25, 1 - 0.65 * (S.bias / Math.max(0.4, P.Vbi)));
+    const pulse = 0.72 + 0.28 * Math.sin(animTime * 4);
+    ctx.fillStyle = '#1d4ed8';
+    ctx.font = '700 14.5px Inter,system-ui,-apple-system,sans-serif';
+    ctx.fillText('built-in electric field', GEO.x0 + 265, g.scrY + g.scrH / 2 + 5);
+    const arrowXs = S.showIons ? [GEO.x0 + 230, GEO.x0 + 435, GEO.x0 + 620, GEO.x0 + 740] : [GEO.x0 + 435];
+    for (const ax of arrowXs) {
+      const aTop = g.scrY + 8, aBot = g.baseY - 10;
+      ctx.strokeStyle = `rgba(29,78,216,${0.68 + 0.32 * pulse * fieldStrength})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ax, aTop); ctx.lineTo(ax, aBot - 6); ctx.stroke();
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.beginPath(); ctx.moveTo(ax, aBot); ctx.lineTo(ax - 6.5, aBot - 11); ctx.lineTo(ax + 6.5, aBot - 11); ctx.closePath(); ctx.fill();
+    }
+
+    // Optional fixed space-charge ions (+ on top n-edge, - on bottom p-edge)
+    if (S.showIons) {
+      ctx.font = '800 13.5px ui-monospace,monospace';
+      ctx.textAlign = 'center';
+      for (let ix = GEO.x0 + 190; ix < GEO.x1 - 40; ix += 52) {
+        ctx.fillStyle = 'rgba(29,78,216,0.82)';
+        ctx.fillText('⊕', ix, g.scrY + 16);
+        ctx.fillStyle = 'rgba(190,18,60,0.82)';
+        ctx.fillText('⊖', ix, g.baseY - 5);
+      }
+      ctx.textAlign = 'left';
+    }
+  }
+
+  // 4. p-Type Base / Absorber (coral/pink)
+  ctx.fillStyle = '#f69aa0';
+  ctx.fillRect(GEO.x0, g.baseY, lw, g.baseH);
+  ctx.fillStyle = '#7f1d1d';
+  ctx.font = '700 16px Inter,system-ui,-apple-system,sans-serif';
+  ctx.fillText('p-type base / absorber', GEO.x0 + 14, g.baseY + 29);
+  ctx.font = 'italic 600 14px Inter,system-ui,-apple-system,sans-serif';
+  ctx.fillStyle = '#881337';
+  ctx.fillText(S.junction ? 'minority electrons diffuse toward the junction' : 'no electric field → pairs wander & recombine', GEO.x0 + 14, g.baseY + 52);
+
+  // Subtle illustrative path labels matching Figure 6.1.2
+  if (S.junction) {
+    ctx.fillStyle = '#0f2d6b';
+    ctx.font = '700 14px Inter,system-ui,-apple-system,sans-serif';
+    ctx.fillText('electron collection ↑', GEO.x1 - 160, GEO.emY + 30);
+    ctx.fillStyle = '#991b1b';
+    ctx.fillText('hole collection ↓', GEO.x0 + 355, g.baseY + g.baseH - 16);
+  }
+
+  // 5. Rear Contact + BSF
+  ctx.fillStyle = '#7c8694';
+  ctx.fillRect(GEO.x0, GEO.rearY, lw, GEO.rearH);
+  if (S.bsf) {
+    const bsfGrad = ctx.createLinearGradient(0, GEO.rearY - 8, 0, GEO.rearY + 4);
+    bsfGrad.addColorStop(0, 'rgba(52,211,153,0)');
+    bsfGrad.addColorStop(1, 'rgba(52,211,153,0.78)');
+    ctx.fillStyle = bsfGrad;
+    ctx.fillRect(GEO.x0, GEO.rearY - 8, lw, 10);
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 15px Inter,system-ui,-apple-system,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(S.bsf ? 'rear contact + BSF (p⁺ electron mirror ON)' : 'rear metal contact (BSF OFF — rear recombination!)', W / 2, GEO.rearY + 22);
+  ctx.textAlign = 'left';
+
+  // Layer separator lines
+  ctx.strokeStyle = 'rgba(15,23,42,0.45)';
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(GEO.x0, GEO.arcY, lw, GEO.rearY + GEO.rearH - GEO.arcY);
+  ctx.beginPath();
+  ctx.moveTo(GEO.x0, GEO.emY); ctx.lineTo(GEO.x1, GEO.emY);
+  ctx.moveTo(GEO.x0, g.scrY); ctx.lineTo(GEO.x1, g.scrY);
+  ctx.moveTo(GEO.x0, g.baseY); ctx.lineTo(GEO.x1, g.baseY);
+  ctx.moveTo(GEO.x0, GEO.rearY); ctx.lineTo(GEO.x1, GEO.rearY);
+  ctx.stroke();
+
+  // 6. Front Metal Grid Fingers
+  for (const f of fingers) {
+    ctx.fillStyle = '#737d8c';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.roundRect(f.x, f.y, f.w, f.h, 4);
+    ctx.fill(); ctx.stroke();
+  }
+  // Callout label for front metal grid
+  const lastF = fingers[fingers.length - 1];
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(lastF.x + lastF.w, lastF.y + 7); ctx.lineTo(lastF.x + lastF.w + 14, lastF.y - 11); ctx.lineTo(lastF.x + lastF.w + 26, lastF.y - 11); ctx.stroke();
+  ctx.fillStyle = '#f1f5f9';
+  ctx.font = '700 13.5px Inter,system-ui,-apple-system,sans-serif';
+  ctx.fillText('front metal grid', Math.min(W - 122, lastF.x + lastF.w + 30), lastF.y - 7);
+
+  // Highlight hovered or selected layer
+  const hlLayer = hoverLayer || (performance.now() < S.highlightUntil ? S.selectedLayer : null);
+  if (hlLayer) {
+    const rects = {
+      sunlight: [GEO.x0, 36, lw, 64],
+      grid:     [GEO.x0, GEO.arcY - 15, lw, 22],
+      arc:      [GEO.x0, GEO.arcY, lw, GEO.arcH],
+      emitter:  [GEO.x0, GEO.emY, lw, g.emH],
+      scr:      [GEO.x0, g.scrY, lw, Math.max(12, g.scrH)],
+      base:     [GEO.x0, g.baseY, lw, g.baseH],
+      bsf:      [GEO.x0, GEO.rearY - 8, lw, 12],
+      rear:     [GEO.x0, GEO.rearY + 4, lw, GEO.rearH - 4]
+    };
+    const r = rects[hlLayer];
+    if (r) {
+      ctx.save();
+      ctx.strokeStyle = '#38d3c4';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([7, 4]);
+      ctx.strokeRect(r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 4);
+      ctx.restore();
+    }
+  }
+
+  // Draw animated photons (wavy light packets)
+  for (const ph of photons) {
+    ctx.save();
+    ctx.strokeStyle = ph.col;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    const len = 18;
+    const ang = Math.atan2(ph.vy, ph.vx);
+    ctx.translate(ph.x, ph.y);
+    ctx.rotate(ang);
+    for (let s = -len; s <= 0; s += 2) {
+      const wy = Math.sin(s * 0.75 + animTime * 18) * 3.2;
+      if (s === -len) ctx.moveTo(s, wy); else ctx.lineTo(s, wy);
+    }
+    ctx.stroke();
+    ctx.fillStyle = ph.col;
+    ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  if (pairOrigin && animTime < pairOrigin.until) {
+    ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(pairOrigin.x,pairOrigin.y,13,0,2*Math.PI);ctx.stroke();ctx.restore();
+  }
+  // Draw carrier trails + particles (blue e-, red h+)
+  for (const c of carriers) {
+    const col = c.kind === 'e' ? '#1d4ed8' : '#dc2626';
+    if (S.showTrails && c.trail.length > 1) {
+      ctx.strokeStyle = c.kind === 'e' ? 'rgba(29,78,216,0.58)' : 'rgba(220,38,38,0.54)';
+      ctx.setLineDash(c.kind === 'h' ? [3,3] : []);
+      ctx.lineWidth = c.hi ? 3.2 : 2;
+      ctx.beginPath();
+      c.trail.forEach((pt, idx) => idx ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
+      ctx.stroke();
+    }
+    ctx.fillStyle = col;
+    ctx.strokeStyle = '#ffffff';
+    ctx.setLineDash([]);
+    ctx.lineWidth = c.hi ? 2.2 : 1.5;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.hi ? 7.8 : 5.6, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 ${c.hi ? 11 : 9.5}px Inter,sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(c.kind === 'e' ? '−' : '+', c.x, c.y + 3.4);
+    ctx.textAlign = 'left';
+  }
+
+  // Draw recombination / collection / BSF flashes
+  for (const fl of flashes) {
+    const t = fl.age / fl.maxAge;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - t);
+    ctx.strokeStyle = fl.col;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(fl.x, fl.y, fl.r * (0.4 + 0.9 * t), 0, Math.PI * 2);
+    ctx.stroke();
+    if (fl.text) {
+      ctx.fillStyle = fl.col;
+      ctx.font = '700 12.5px Inter,system-ui,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(fl.text, fl.x, fl.y - 10 - t * 14);
+      ctx.textAlign = 'left';
+    }
+    ctx.restore();
+  }
+}
+
+/* ==================== 4. LINKED AUXILIARY VISUALIZER ==================== */
+const auxCv = document.getElementById('auxCanvas');
+const aux = auxCv.getContext('2d');
+
+function drawAux() {
+  const rect = auxCv.getBoundingClientRect();
+  if (rect.width < 20 || rect.height < 20) return;
+  const w = Math.round(rect.width), h = Math.round(rect.height);
+  syncHiDPI(auxCv, aux, w, h);
+
+  const dark = isDarkTheme();
+  aux.clearRect(0, 0, w, h);
+  aux.fillStyle = dark ? '#071324' : '#ffffff';
+  aux.fillRect(0, 0, w, h);
+
+  if (S.vizTab === 'bands') drawBandHill(w, h, dark);
+  else if (S.vizTab === 'losses') drawLossChart(w, h, dark);
+  else drawJVCurve(w, h, dark);
+}
+
+function drawBandHill(w, h, dark) {
+  const x0 = 32, x1 = w - 32, yTop = 30, yBot = h - 34;
+  const nEnd = x0 + (x1 - x0) * 0.22;
+  const scrW = S.junction ? (x1 - x0) * Math.max(0.12, Math.min(0.28, 0.11 + P.Wum * 0.25)) : 0;
+  const scrEnd = nEnd + scrW;
+  const barrierPx = S.junction ? Math.max(20, 62 * Math.max(0.22, 1 - S.bias / Math.max(0.4, P.Vbi))) : 0;
+
+  // Region shading
+  aux.fillStyle = dark ? 'rgba(104,175,255,0.13)' : 'rgba(59,130,246,0.10)';
+  aux.fillRect(x0, yTop, nEnd - x0, yBot - yTop);
+  if (S.junction) {
+    aux.fillStyle = dark ? 'rgba(199,210,254,0.13)' : 'rgba(99,102,241,0.10)';
+    aux.fillRect(nEnd, yTop, scrW, yBot - yTop);
+  }
+  aux.fillStyle = dark ? 'rgba(246,154,160,0.12)' : 'rgba(239,68,68,0.08)';
+  aux.fillRect(scrEnd, yTop, x1 - scrEnd, yBot - yTop);
+
+  const ecN = yTop + 68, ecP = ecN - barrierPx;
+  const gap = 54;
+  const bsfBump = S.bsf && S.junction ? 15 : 0;
+
+  function bandY(x, isValence) {
+    let ec;
+    if (!S.junction) ec = yTop + 46;
+    else if (x <= nEnd) ec = ecN;
+    else if (x >= scrEnd) {
+      const nearBack = Math.max(0, (x - (x1 - 55)) / 55);
+      ec = ecP - bsfBump * nearBack * nearBack;
+    } else {
+      const t = (x - nEnd) / scrW;
+      const smooth = t * t * (3 - 2 * t);
+      ec = ecN * (1 - smooth) + ecP * smooth;
+    }
+    return isValence ? ec + gap : ec;
+  }
+
+  // Draw Ec & Ev
+  for (const isV of [false, true]) {
+    aux.strokeStyle = isV ? (dark ? '#f87171' : '#dc2626') : (dark ? '#60a5fa' : '#2563eb');
+    aux.lineWidth = 3.2;
+    aux.beginPath();
+    for (let x = x0; x <= x1; x += 3) {
+      const y = bandY(x, isV);
+      if (x === x0) aux.moveTo(x, y); else aux.lineTo(x, y);
+    }
+    aux.stroke();
+  }
+
+  if (pairOrigin && animTime < pairOrigin.until) {
+    const g = currentGeo(), y = Math.max(g.emY, Math.min(g.rearY, pairOrigin.y));
+    const px = y <= g.scrY ? x0 + (nEnd-x0)*(y-g.emY)/g.emH :
+      y < g.baseY ? nEnd + scrW*(y-g.scrY)/g.scrH : scrEnd + (x1-scrEnd)*(y-g.baseY)/g.baseH;
+    aux.save(); aux.strokeStyle=dark?'#fff':'#334155'; aux.setLineDash([4,3]); aux.beginPath();aux.moveTo(px,yTop);aux.lineTo(px,yBot);aux.stroke();
+    aux.fillStyle=aux.strokeStyle;aux.font='bold 12px sans-serif';aux.textAlign=px>w/2?'right':'left';aux.fillText('Pair start',px,yBot-5);aux.restore();
+  }
+  // Quasi-Fermi splitting hint
+  if (S.junction) {
+    aux.strokeStyle = dark ? 'rgba(251,191,36,0.75)' : 'rgba(217,119,6,0.75)';
+    aux.setLineDash([5, 4]);
+    aux.lineWidth = 1.8;
+    const efnY = ecN + 11, efpY = ecP + gap - 11;
+    aux.beginPath(); aux.moveTo(x0, efnY); aux.lineTo(scrEnd, efnY); aux.stroke();
+    aux.beginPath(); aux.moveTo(nEnd, efpY); aux.lineTo(x1, efpY); aux.stroke();
+    aux.setLineDash([]);
+  }
+
+  // Animated electron sliding DOWN Ec hill to n+ side, hole floating UP Ev hill to p side
+  if (S.junction) {
+    const t = (animTime * 0.55) % 1;
+    const ex = scrEnd - t * (scrW + 40);
+    const ey = bandY(ex, false) - 9;
+    aux.fillStyle = '#2563eb'; aux.beginPath(); aux.arc(ex, ey, 6.8, 0, Math.PI * 2); aux.fill();
+    aux.fillStyle = '#fff'; aux.font = '800 10px Inter,sans-serif'; aux.textAlign = 'center'; aux.fillText('−', ex, ey + 3.5);
+
+    const hx = nEnd + t * (scrW + 60);
+    const hy = bandY(hx, true) + 9;
+    aux.fillStyle = '#dc2626'; aux.beginPath(); aux.arc(hx, hy, 6.8, 0, Math.PI * 2); aux.fill();
+    aux.fillStyle = '#fff'; aux.fillText('+', hx, hy + 3.5);
+    aux.textAlign = 'left';
+  }
+
+  // Crisp labels
+  aux.font = '700 13px Inter,system-ui,-apple-system,sans-serif';
+  aux.fillStyle = dark ? '#93c5fd' : '#1d4ed8';
+  aux.fillText('E_c (electrons slide downhill → n⁺)', x0 + 8, yTop - 8);
+  aux.fillStyle = dark ? '#fca5a5' : '#b91c1c';
+  aux.fillText('E_v (holes float uphill → p-base)', x0 + 8, yBot - 6);
+
+  aux.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+  aux.font = '700 13px Inter,system-ui,-apple-system,sans-serif';
+  aux.textAlign = 'center';
+  aux.fillText('n⁺ Emitter', (x0 + nEnd) / 2, h - 10);
+  if (S.junction) aux.fillText(`SCR Hill (qV_bi − qV = ${(Math.max(0, P.Vbi - S.bias)).toFixed(2)} eV)`, nEnd + scrW / 2, h - 10);
+  aux.fillText(S.bsf ? 'p-Base + Rear BSF ↗' : 'p-Type Base (No BSF)', (scrEnd + x1) / 2, h - 10);
+  aux.textAlign = 'left';
+}
+
+function drawLossChart(w, h, dark) {
+  const padX = 22, barY = 38, barH = 40, barW = w - padX * 2;
+  aux.fillStyle = dark ? '#eef5ff' : '#0f172a';
+  aux.font = '700 14px Inter,system-ui,-apple-system,sans-serif';
+  aux.fillText('Where 100% of Incident Light Energy Goes:', padX, 24);
+
+  let cx = padX;
+  for (const item of P.losses) {
+    const sw = (item.pct / 100) * barW;
+    if (sw > 0.5) {
+      aux.fillStyle = item.col;
+      aux.fillRect(cx, barY, sw, barH);
+      if (sw > 42) {
+        aux.fillStyle = '#04101e';
+        aux.font = '800 12.5px Inter,sans-serif';
+        aux.textAlign = 'center';
+        aux.fillText(`${item.pct.toFixed(0)}%`, cx + sw / 2, barY + 25);
+        aux.textAlign = 'left';
+      }
+      cx += sw;
+    }
+  }
+  aux.strokeStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.18)';
+  aux.lineWidth = 1.2;
+  aux.strokeRect(padX, barY, barW, barH);
+
+  // Legend grid below bar (3 rows of 3)
+  const cols = 3, colW = barW / cols;
+  P.losses.forEach((item, idx) => {
+    const r = Math.floor(idx / cols), c = idx % cols;
+    const lx = padX + c * colW, ly = 100 + r * 38;
+    aux.fillStyle = item.col;
+    aux.fillRect(lx, ly - 11, 12, 12);
+    aux.fillStyle = dark ? '#eef5ff' : '#0f172a';
+    aux.font = '800 13px Inter,sans-serif';
+    aux.fillText(`${item.pct.toFixed(1)}%`, lx + 18, ly);
+    aux.fillStyle = dark ? '#9ab2ce' : '#475569';
+    aux.font = '600 12px Inter,sans-serif';
+    aux.fillText(item.label, lx + 18, ly + 17);
+  });
+}
+
+function drawJVCurve(w, h, dark) {
+  const L = 56, R = 24, T = 26, B = 36, pw = w - L - R, ph = h - T - B;
+  const Vmax = 0.78, Jmax = 46;
+  const X = v => L + (v / Vmax) * pw;
+  const Y = j => T + ph - (j / Jmax) * ph;
+
+  // Grid
+  aux.strokeStyle = dark ? 'rgba(148,187,233,0.14)' : '#e2e8f0';
+  aux.lineWidth = 1;
+  for (let v = 0; v <= 0.75; v += 0.15) {
+    aux.beginPath(); aux.moveTo(X(v), T); aux.lineTo(X(v), T + ph); aux.stroke();
+    aux.fillStyle = dark ? '#9ab2ce' : '#475569';
+    aux.font = '600 12px ui-monospace,monospace';
+    aux.fillText(v.toFixed(2) + 'V', X(v) - 16, T + ph + 19);
+  }
+  for (let j = 0; j <= 40; j += 10) {
+    aux.beginPath(); aux.moveTo(L, Y(j)); aux.lineTo(L + pw, Y(j)); aux.stroke();
+    aux.fillStyle = dark ? '#9ab2ce' : '#475569';
+    aux.textAlign = 'right';
+    aux.fillText(j + '', L - 9, Y(j) + 4);
+    aux.textAlign = 'left';
+  }
+  aux.strokeStyle = dark ? '#475569' : '#94a3b8';
+  aux.lineWidth = 1.4;
+  aux.strokeRect(L, T, pw, ph);
+
+  if (!S.junction || !P.jvCurve.length) {
+    aux.fillStyle = dark ? '#f87171' : '#dc2626';
+    aux.font = '700 14.5px Inter,sans-serif';
+    aux.textAlign = 'center';
+    aux.fillText('No p–n junction → J = 0 mA/cm², V_oc = 0 V, Power = 0 mW/cm²', L + pw / 2, T + ph / 2);
+    aux.textAlign = 'left';
+    return;
+  }
+
+  // Power rectangle at operating point
+  aux.fillStyle = dark ? 'rgba(52,211,153,0.18)' : 'rgba(5,150,105,0.14)';
+  aux.fillRect(X(0), Y(P.Jop), X(P.Vop) - X(0), Y(0) - Y(P.Jop));
+
+  // P-V curve (amber dashed)
+  aux.strokeStyle = dark ? 'rgba(251,191,36,0.85)' : '#d97706';
+  aux.setLineDash([6, 4]);
+  aux.lineWidth = 2.2;
+  aux.beginPath();
+  P.jvCurve.forEach((pt, i) => {
+    const x = X(pt.v), y = T + ph - (pt.p / 28) * ph;
+    if (i === 0) aux.moveTo(x, y); else aux.lineTo(x, y);
+  });
+  aux.stroke();
+  aux.setLineDash([]);
+
+  // J-V curve (teal)
+  aux.strokeStyle = dark ? '#38d3c4' : '#0d9488';
+  aux.lineWidth = 3;
+  aux.beginPath();
+  P.jvCurve.forEach((pt, i) => {
+    const x = X(pt.v), y = Y(pt.j);
+    if (i === 0) aux.moveTo(x, y); else aux.lineTo(x, y);
+  });
+  aux.stroke();
+
+  // MPP marker
+  aux.fillStyle = dark ? '#fbbf24' : '#d97706';
+  aux.beginPath(); aux.arc(X(P.Vmp), Y(P.Jmp), 5, 0, Math.PI * 2); aux.fill();
+
+  // Operating point marker
+  aux.fillStyle = '#ffffff'; aux.strokeStyle = dark ? '#38d3c4' : '#0d9488'; aux.lineWidth = 2.6;
+  aux.beginPath(); aux.arc(X(P.Vop), Y(P.Jop), 6.5, 0, Math.PI * 2); aux.fill(); aux.stroke();
+
+  aux.fillStyle = dark ? '#eef5ff' : '#0f172a';
+  aux.font = '700 13px Inter,system-ui,sans-serif';
+  aux.fillText(`Operating: ${P.Vop.toFixed(2)} V, ${P.Jop.toFixed(1)} mA/cm² → η = ${P.eff.toFixed(1)}%   (MPP: ${P.effMpp.toFixed(1)}%, FF ${(P.FF * 100).toFixed(0)}%)`, L + 10, T - 8);
+}
+
+/* ==================== 5. UI BINDING & INTERACTIONS ==================== */
+const $ = id => document.getElementById(id);
+
+const checkpointHints = [
+  ['Find Jsc under Current (J). Enter both readings in mA/cm²: 5% grid = ___ and 22% grid = ___.', 'Did Jsc change as you predicted? Use the change in grid shadow to explain your readings.'],
+  ['For 420, 900, and 1180 nm, record the photon energy in eV and describe what happened to the light.', 'Which wavelength matched your prediction? Compare its photon energy with the silicon bandgap of 1.12 eV.'],
+  ['At zero bias, record Jsc in mA/cm² with the junction OFF and ON. Describe the motion of a released pair in each case.', 'Use the change in carrier motion to explain your two current readings.'],
+  ['In the loss chart, record the rear recombination loss (%) with the rear field OFF and ON. Keep the other controls fixed.', 'Did the loss change as you predicted? Explain what happened to electrons near the rear contact.'],
+  ['Record efficiency at maximum power (%) for both settings: 5% grid = ___ and 1% grid = ___.', 'Use your two efficiencies to explain the trade-off between shading and electrical resistance.']
+];
+
+function renderStages() {
+  const bar = $('stageBar');
+  bar.innerHTML = STAGES.map((st, i) => `
+    <button class="stage-tab ${i === S.stage ? 'active' : ''} ${POEE_STATE[i].done ? 'done' : ''}" data-stage="${i}">
+      <span class="stage-num">${POEE_STATE[i].done ? '✓' : i + 1}</span>
+      <span class="stage-meta"><b>${st.short}</b></span>
+    </button>
+  `).join('');
+
+  const st = STAGES[S.stage], ps = POEE_STATE[S.stage];
+  $('missionQ').textContent = st.question;
+  $('stageTask').textContent = st.task;
+  $('verifyPanel').hidden = S.stage !== 4;
+  if ($('poeeSummary')) {
+    $('poeeSummary').textContent = ps.done ? '✓ Checkpoint submitted · View response' : 'Predict & Check Understanding';
+  }
+  $('poeePrompt').textContent = st.poeeQ;
+  $('poeeChoices').innerHTML = st.choices.map((c, idx) =>
+    `<button type="button" class="poee-choice ${ps.choice === String(idx) ? 'selected' : ''}" aria-pressed="${ps.choice === String(idx)}" data-choice="${idx}">${idx + 1}. ${escHtml(c)}</button>`
+  ).join('');
+  $('predictionStatus').textContent = ps.choice === '' ? 'Choose one prediction.' : '✓ Your prediction: ' + (Number(ps.choice) + 1) + '. ' + st.choices[Number(ps.choice)];
+  $('observeHint').textContent = checkpointHints[S.stage][0];
+  $('explainHint').textContent = checkpointHints[S.stage][1];
+  $('poeeInput').value = ps.note || '';
+  $('observeInput').value = ps.observation || '';
+  const fb = $('poeeFeedback');
+  if (ps.feedback) {
+    fb.innerHTML = formatMathAndMarkdown(ps.feedback);
+    fb.className = 'poee-feedback show' + (ps.done ? '' : ' hint');
+  } else {
+    fb.className = 'poee-feedback';
+  }
+  applyStageFocus();
+}
+
+const STAGE_FOCUS = [
+  {
+    title: 'Stage 1 Controls · Front Grid & Layers',
+    sub: 'Click any layer on the cross-section above, or adjust Front Metal Grid coverage',
+    groups: ['grpOptics'],
+    rows: ['rowGrid'],
+    kpis: ['kpiCardJ', 'kpiCardEff'],
+    aux: null,
+    auxTitle: '',
+    chips: [
+      { lbl: 'Tour all 7 layers', q: 'Walk me from top to bottom through all 7 layers of this solar cell cross-section in simple everyday terms.' },
+      { lbl: 'Explain clicked layer', q: 'Explain in simple beginner terms the exact physical job of the layer I currently have selected.' },
+      { lbl: 'Why a grid instead of solid metal?', q: 'Why do solar cells use thin metal grid fingers on top instead of a solid sheet of metal?' },
+      { lbl: 'What are e⁻ and h⁺?', q: 'I am new to semiconductors: what exactly are the blue electrons (e-) and red holes (h+) moving in the animation?' }
+    ],
+    moreChips: [
+      { lbl: 'Why is the p-base so thick?', q: 'Why is the pink p-type base so much thicker than the thin blue n+ emitter on top?' },
+      { lbl: 'What does ARC + passivation do?', q: 'What are the two separate jobs of the teal ARC + passivation layer at the top?' },
+      { lbl: 'How does current power a load?', q: 'Trace the complete electrical loop: how do collected electrons and holes power an external light bulb?' },
+      { lbl: '🎯 Quick 1-question check', kind: 'quiz', q: 'Give me one quick beginner check question about Stage 1 solar cell layers to test my understanding.' }
+    ]
+  },
+  {
+    title: 'Stage 2 Controls · Light Color & Bandgap',
+    sub: 'Sweep wavelength (λ) from violet/blue (400 nm) to near-infrared light (900 nm) to infrared (1180 nm)',
+    groups: ['grpOptics'],
+    rows: ['rowWhiteLight', 'ctlWavelength'],
+    kpis: ['kpiCardPhoton', 'kpiCardDepth', 'kpiCardCol'],
+    aux: null,
+    auxTitle: '',
+    chips: [
+      { lbl: '▶ Demo: Blue vs. near-infrared light', kind: 'demo', q: 'Demonstrate the difference between blue light (420 nm) and near-infrared light (900 nm) inside silicon.' },
+      { lbl: 'What is the 1.12 eV bandgap?', q: 'Explain silicon’s 1.12 eV bandgap using a simple everyday analogy.' },
+      { lbl: 'Why does 1180 nm IR pass through?', q: 'Why do 1180 nm infrared photons pass straight through silicon without freeing electrons?' },
+      { lbl: 'Why do blue photons absorb at top?', q: 'Why are high-energy blue photons (420 nm) absorbed right near the top surface while 900 nm photons travel deeper?' }
+    ],
+    moreChips: [
+      { lbl: '▶ Demo: Switch to 1180 nm IR', kind: 'demo', q: 'Switch the simulator to 1180 nm infrared light and explain why no electron-hole pairs form.' },
+      { lbl: 'Where does extra blue energy go?', q: 'A blue photon has ~2.9 eV, much higher than silicon’s 1.12 eV bandgap—where does the extra energy go?' },
+      { lbl: 'Why can’t Si use 100% of sunlight?', q: 'Even in a perfect silicon solar cell, why do both below-bandgap IR and excess blue energy limit efficiency?' },
+      { lbl: '🎯 Quick 1-question check', kind: 'quiz', q: 'Give me one quick beginner check question about photon energy, wavelength, and silicon’s 1.12 eV bandgap.' }
+    ]
+  },
+  {
+    title: 'Stage 3 Controls · p–n Junction & Built-In Field',
+    sub: 'Toggle p–n Junction OFF vs. ON and watch both the Space-Charge Region and Energy Band Hill',
+    groups: ['grpJunction'],
+    rows: ['rowJunction', 'rowDoping', 'rowBias'],
+    kpis: ['kpiCardJ', 'kpiCardV', 'kpiCardEff'],
+    aux: 'bands',
+    auxTitle: '⛰ Energy Band "Hill" (Synced to Space-Charge Region)',
+    chips: [
+      { lbl: '▶ Demo: Plain Si vs. p–n junction', kind: 'demo', q: 'Demonstrate why a solar cell needs a p-n junction and built-in electric field.' },
+      { lbl: 'Explain the Energy Band Hill', q: 'Explain how the Energy Band Hill below separates electrons and holes.' },
+      { lbl: 'What creates the built-in field?', q: 'What physically creates the downward built-in electric field inside the Space-Charge Region? Mention the fixed ions.' },
+      { lbl: 'Why does voltage shrink the SCR?', q: 'What happens to the Space-Charge Region and current as operating voltage increases toward Voc?' }
+    ],
+    moreChips: [
+      { lbl: 'Why e⁻ go UP & h⁺ go DOWN?', q: 'Why does a downward-pointing electric field push blue electrons UP and red holes DOWN?' },
+      { lbl: 'How does doping (N_A) change it?', q: 'How does increasing Base Doping (N_A) affect the Space-Charge Region width and open-circuit voltage?' },
+      { lbl: 'Compare 0 V vs. Voc', q: 'Compare what happens inside the solar cell at 0 V (short-circuit) versus Voc (open-circuit).' },
+      { lbl: '🎯 Quick 1-question check', kind: 'quiz', q: 'Give me one quick beginner check question about how the p-n junction and built-in electric field separate charges.' }
+    ]
+  },
+  {
+    title: 'Stage 4 Controls · Beat Recombination',
+    sub: 'Toggle ARC, Passivation, Lifetime τ_n, and Rear BSF while watching the live loss breakdown',
+    groups: ['grpOptics', 'grpRecomb'],
+    rows: ['rowARC', 'rowTau', 'rowPass', 'rowBSF'],
+    kpis: ['kpiCardCol', 'kpiCardJ', 'kpiCardEff'],
+    aux: 'losses',
+    auxTitle: '📊 Where Sunlight Goes (Live Optical & Recombination Losses)',
+    chips: [
+      { lbl: 'Where are carriers dying now?', q: 'Look at my current losses—where are most of my carriers recombining and how do I save them?' },
+      { lbl: '▶ Demo: Front surface loss (blue)', kind: 'demo', q: 'Show me why poor front passivation hurts blue light and how ARC helps.' },
+      { lbl: '▶ Demo: Rear BSF & rear collection', kind: 'demo', q: 'Demonstrate how the Rear Back-Surface Field (BSF) rescues near-infrared-generated electrons.' },
+      { lbl: 'What is diffusion length (L_n)?', q: 'Explain carrier lifetime (tau_n) and diffusion length (L_n) in simple terms—why must L_n exceed the 180 um wafer?' }
+    ],
+    moreChips: [
+      { lbl: 'What is recombination physically?', q: 'What actually happens physically during recombination when an orange flash appears in the animation?' },
+      { lbl: 'ARC vs. Passivation difference?', q: 'Students often mix up ARC and Passivation—how are their two physical jobs different?' },
+      { lbl: 'Why does bare Si reflect ~32%?', q: 'Why does bare silicon reflect about 32% of sunlight, and how does ARC cut reflection down to 4%?' },
+      { lbl: '🎯 Quick 1-question check', kind: 'quiz', q: 'Give me one quick beginner check question about recombination and how ARC, passivation, lifetime, or BSF rescue carriers.' }
+    ]
+  },
+  {
+    title: 'Stage 5 Capstone · Full Solar Cell Engineering',
+    sub: 'Start from Bare Silicon (~4% at 0.25 V), make one upgrade at a time, click 📸 Log Step after each, and finish past 20%',
+    groups: ['grpOptics', 'grpJunction', 'grpRecomb'],
+    rows: ['rowWhiteLight', 'ctlWavelength', 'rowARC', 'rowGrid', 'rowJunction', 'rowDoping', 'rowBias', 'rowMPP', 'rowTau', 'rowPass', 'rowBSF'],
+    kpis: ['kpiCardEff', 'kpiCardJ', 'kpiCardV', 'kpiCardCol'],
+    aux: 'all',
+    auxTitle: 'Linked Physics Views (Bands · Losses · J–V & Power)',
+    chips: [
+      { lbl: 'What upgrade boosts η most now?', q: 'What single upgrade will boost my current solar cell efficiency the most right now?' },
+      { lbl: 'Why does power peak at MPP?', q: 'Explain why solar cell power is zero at 0 V and at Voc, and peaks at the Maximum Power Point.' },
+      { lbl: 'Explain the front grid trade-off', q: 'Explain the engineering trade-off in Front Metal Grid coverage between shadowing sunlight and series resistance (Rs).' },
+      { lbl: 'Review my >20% cell design', q: 'Review my current solar cell parameters, tell me if I beat 20% efficiency, and highlight one trade-off I balanced well.' }
+    ],
+    moreChips: [
+      { lbl: 'What is Fill Factor (FF)?', q: 'What does Fill Factor (FF) on the J-V curve tell an engineer about solar cell quality?' },
+      { lbl: 'Why can’t Si hit 50% efficiency?', q: 'Why does even the best single-junction silicon cell top out around 26-29% instead of 50% or 100%?' },
+      { lbl: 'Help summarize my 1-day lab', q: 'Help me summarize the 4 key physical steps from sunlight to electricity in my current solar cell design.' },
+      { lbl: '🎯 Final capstone check', kind: 'quiz', q: 'Ask me one capstone engineering question to verify I understand how optical, junction, and recombination design work together.' }
+    ]
+  }
+];
+
+function applyStageFocus() {
+  const f = STAGE_FOCUS[S.stage] || STAGE_FOCUS[0];
+  const all = !!S.showAllControls || S.stage === 4;
+
+  // Controls header & All Controls toggle
+  $('controlsTitle').textContent = all && S.stage !== 4 ? 'All Controls' : f.title;
+  if ($('controlsSub')) $('controlsSub').textContent = all && S.stage !== 4 ? 'Showing every optical, junction, and recombination control' : f.sub;
+  $('btnAllControls').hidden = S.stage === 4;
+  $('btnAllControls').classList.toggle('on', !!S.showAllControls);
+  $('btnAllControls').textContent = S.showAllControls ? '✓ All controls' : '⚙ All controls';
+
+  // Control groups & individual rows
+  const allGroups = ['grpOptics', 'grpJunction', 'grpRecomb'];
+  const allRows = ['rowWhiteLight', 'ctlWavelength', 'rowARC', 'rowGrid', 'rowJunction', 'rowDoping', 'rowBias', 'rowMPP', 'rowTau', 'rowPass', 'rowBSF'];
+  const visGroups = all ? allGroups : f.groups;
+  const visRows = all ? allRows : f.rows;
+  for (const id of allGroups) {
+    const el = $(id);
+    if (!el) continue;
+    el.hidden = !visGroups.includes(id);
+    el.classList.toggle('focused-row', visGroups.length === 1 && !el.hidden);
+  }
+  for (const id of allRows) {
+    const el = $(id);
+    if (el) el.hidden = !visRows.includes(id);
+  }
+  if ($('lblTradeoffTip')) $('lblTradeoffTip').hidden = !all && S.stage !== 3;
+
+  // Presets relevant to stage
+  document.querySelectorAll('#presetStrip [data-pstages]').forEach(btn => {
+    const stages = btn.dataset.pstages.split(',').map(Number);
+    // The finished >20% design stays hidden in the capstone until its check is completed
+    const capstoneLocked = btn.dataset.preset === 'modern' && S.stage === 4 && !POEE_STATE[4].done;
+    btn.hidden = capstoneLocked || (!all && !stages.includes(S.stage));
+  });
+
+  // KPI cards relevant to stage
+  const allKpis = ['kpiCardPhoton', 'kpiCardDepth', 'kpiCardEff', 'kpiCardJ', 'kpiCardV', 'kpiCardCol'];
+  const visKpis = all ? ['kpiCardEff', 'kpiCardJ', 'kpiCardV', 'kpiCardCol'] : f.kpis;
+  for (const id of allKpis) {
+    const el = $(id);
+    if (el) el.hidden = !visKpis.includes(id);
+  }
+
+  // Linked Physics View card
+  const auxCard = $('auxCard');
+  if (!all && !f.aux) {
+    auxCard.hidden = true;
+  } else {
+    auxCard.hidden = false;
+    $('auxTitle').textContent = all ? 'Linked Physics View' : f.auxTitle;
+    $('vizTabs').hidden = !all && f.aux !== 'all';
+    if (!all && f.aux && f.aux !== 'all' && S.vizTab !== f.aux) {
+      S.vizTab = f.aux;
+    }
+  }
+
+  // Stage-specific AI prompt chips (4 starter + expandable deeper questions)
+  const renderChip = c => `<button class="ai-chip${c.kind ? ' ' + c.kind : ''}" ${c.lbl === "Explain clicked layer" ? "data-layer-prompt" : ""} data-q="${escHtml(c.q)}">${escHtml(c.lbl)}</button>`;
+  const more = f.moreChips || [];
+  $('aiPrompts').innerHTML = `
+    <div class="ai-prompts-head">
+      <span class="ai-prompts-title">Stage ${S.stage + 1} Questions</span>
+      ${more.length ? `<button class="ai-more-btn" type="button" data-toggle-more="1">+ ${more.length} more</button>` : ''}
+    </div>
+    <div class="ai-chip-list">${f.chips.map(renderChip).join('')}<button class="ai-chip" data-view-prompt data-q="Explain the current plot using my current settings."></button></div>
+    ${more.length ? `<div class="ai-chip-more" id="aiChipMore">${more.map(renderChip).join('')}</div>` : ''}
+  `;
+
+  updateCoachLabels();
+  $('btnLogStep').hidden = S.stage !== 4;
+
+  // Layer info bar is most prominent on Stage 1 (and still available on click on all stages)
+  $('layerInfo').style.borderLeft = S.stage === 0 ? '3px solid var(--accent)' : '';
+}
+
+function visiblePlot() {
+  return auxCv.getBoundingClientRect().width ? ({bands:'Energy Band Hill',losses:'Loss Breakdown',jv:'J–V and Power'})[S.vizTab] : 'Cross-section';
+}
+function updateCoachLabels() {
+  const button = $('aiPrompts').querySelector('[data-layer-prompt]');
+  if (button) button.textContent = 'Explain ' + LAYERS[S.selectedLayer].name;
+  const view = $('aiPrompts').querySelector('[data-view-prompt]');
+  if (view) view.textContent = 'Explain ' + visiblePlot();
+}
+function showLayerInfo(key) {
+  S.selectedLayer = key;
+  updateCoachLabels();
+  const info = LAYERS[key] || LAYERS.scr;
+  $('layerTitle').textContent = info.name;
+  $('layerDesc').textContent = info.desc;
+  $('layerEq').textContent = info.eq;
+}
+
+function syncControlsToDOM() {
+  $('chkWhiteLight').checked = S.whiteLight;
+  $('lblSpecMode').textContent = S.whiteLight ? 'White spectrum' : 'Single color';
+  $('ctlWavelength').style.opacity = S.whiteLight ? '0.45' : '1';
+  $('rngLambda').value = S.lambda;
+  const Eph = 1240 / S.lambda;
+  $('valLambda').textContent = `${S.lambda} nm · ${Eph.toFixed(2)} eV${Eph < 1.12 ? ' (< E_g!)' : ''}`;
+  $('chkARC').checked = S.arc;
+  $('lblRefl').textContent = `Refl: ${S.arc ? '4%' : '32%'}`;
+  $('rngGrid').value = S.gridPct;
+  $('valGrid').textContent = `${S.gridPct}%`;
+  $('chkJunction').checked = S.junction;
+  $('lblJunc').textContent = S.junction ? 'ON' : 'OFF (0 V)';
+  $('lblJunc').style.color = S.junction ? 'var(--accent)' : 'var(--bad)';
+  $('rngDoping').value = S.logNA;
+  const exp = Math.floor(S.logNA), mant = Math.pow(10, S.logNA - exp).toFixed(1);
+  $('valDoping').textContent = `${mant}×10^${exp} cm⁻³`;
+  $('rngBias').value = S.bias;
+  $('valBias').textContent = `${S.bias.toFixed(2)} V`;
+  $('rngTau').value = S.tauSlider;
+  $('valTau').textContent = `${P.tauUs < 10 ? P.tauUs.toFixed(1) : Math.round(P.tauUs)} µs · L_n=${Math.round(P.LnUm)} µm`;
+  $('rngPass').value = S.passSlider;
+  $('valPass').textContent = S.passSlider >= 75 ? 'Good (low S)' : S.passSlider >= 40 ? 'Moderate' : 'Poor (high S)';
+  $('chkBSF').checked = S.bsf;
+  $('lblBSF').textContent = S.bsf ? 'Active' : 'OFF';
+  $('lblBSF').style.color = S.bsf ? 'var(--good)' : 'var(--bad)';
+  $('btnIons').classList.toggle('on', S.showIons);
+  $('btnTrails').classList.toggle('on', S.showTrails);
+  $('btnSlow').classList.toggle('on', S.slowMo);
+  $('btnPlay').classList.toggle('on', S.playing);
+  $('btnPlay').textContent = S.playing ? '⏸ Pause' : '▶ Play';
+
+  // KPIs
+  const EphNow = 1240 / S.lambda;
+  const aNow = alphaSi(S.lambda);
+  const depthUm = 1e4 / Math.max(aNow, 1e-4);
+  if ($('kpiPhoton')) {
+    $('kpiPhoton').textContent = S.whiteLight ? '1.0–3.3 eV' : `${EphNow.toFixed(2)} eV`;
+    $('kpiPhotonSub').textContent = S.whiteLight
+      ? 'Full AM1.5G sunlight spectrum'
+      : (EphNow >= P.Eg ? '≥ 1.12 eV · Absorbed in Si!' : '< 1.12 eV · Passes through!');
+    $('kpiPhoton').style.color = (!S.whiteLight && EphNow < P.Eg) ? 'var(--bad)' : 'var(--amber)';
+  }
+  if ($('kpiDepth')) {
+    $('kpiDepth').textContent = S.whiteLight
+      ? '0.1–180 µm'
+      : (EphNow < P.Eg ? '∞ (Transparent)' : (depthUm < 1 ? `${depthUm.toFixed(2)} µm` : depthUm < 1000 ? `${Math.round(depthUm)} µm` : '>1000 µm'));
+    $('kpiDepthSub').textContent = S.whiteLight
+      ? 'Blue shallow · 900 nm deeper'
+      : (EphNow < P.Eg ? 'Too low energy for Si' : (depthUm < 3 ? 'Very shallow (near top surface)' : depthUm < 40 ? 'Mid wafer (near SCR)' : 'Deep in p-type base'));
+  }
+  $('kpiEff').textContent = `${P.eff.toFixed(1)}%`;
+  $('kpiEffSub').textContent = `Max at MPP: ${P.effMpp.toFixed(1)}%`;
+  $('kpiJ').textContent = `${P.Jop.toFixed(1)} mA/cm²`;
+  $('kpiJSub').textContent = `Jsc: ${P.Jsc.toFixed(1)} mA/cm²`;
+  $('kpiV').textContent = `${P.Vop.toFixed(2)} V`;
+  $('kpiVSub').textContent = `Voc: ${P.Voc.toFixed(2)} V · P: ${P.Pop.toFixed(1)} mW/cm²`;
+  $('kpiCol').textContent = `${P.colPct}%`;
+  $('kpiColSub').textContent = S.junction ? `R_s: ${P.Rs.toFixed(2)} Ω·cm²` : 'No electric field!';
+
+  document.querySelectorAll('.viz-tab').forEach(b => b.classList.toggle('active', b.dataset.viz === S.vizTab));
+  showLayerInfo(S.selectedLayer);
+}
+
+function applyParams(patch, clearParticles = false) {
+  Object.assign(S, patch);
+  if (patch.selectedLayer) S.highlightUntil = performance.now() + 5000;
+  computePhysics();
+  if (patch.bias === undefined && S.junction && S.bias > P.Voc) S.bias = Math.max(0, +(P.Vmp || 0).toFixed(2));
+  computePhysics();
+  if (clearParticles) { pairOrigin = null; carriers.length = 0; photons.length = 0; stats = { collected: 0, recombined: 0, reflected: 0, transmitted: 0 }; }
+  syncControlsToDOM();
+}
+
+// Canvas hover & click-to-inspect + drop pair
+function layerAtCanvas(mx, my) {
+  const g = currentGeo();
+  if (my < GEO.arcY - 12) return 'sunlight';
+  if (my < GEO.arcY + 4 && gridFingers().some(f => mx >= f.x && mx <= f.x + f.w)) return 'grid';
+  if (my < GEO.emY) return 'arc';
+  if (my < g.scrY) return 'emitter';
+  if (S.junction && my < g.baseY) return 'scr';
+  if (my < GEO.rearY - 8) return 'base';
+  if (my < GEO.rearY + 4) return 'bsf';
+  return 'rear';
+}
+
+function canvasCoords(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+
+cv.addEventListener('pointermove', e => {
+  const pt = canvasCoords(e);
+  hoverLayer = (pt.x >= GEO.x0 && pt.x <= GEO.x1 && pt.y >= 34 && pt.y <= GEO.rearY + GEO.rearH) ? layerAtCanvas(pt.x, pt.y) : null;
+});
+cv.addEventListener('pointerleave', () => { hoverLayer = null; });
+cv.addEventListener('click', e => {
+  const pt = canvasCoords(e);
+  if (pt.x < GEO.x0 || pt.x > GEO.x1) return;
+  const layer = layerAtCanvas(pt.x, pt.y);
+  S.highlightUntil = performance.now() + 4500;
+  showLayerInfo(layer);
+  if (pt.y >= GEO.emY + 4 && pt.y <= GEO.rearY - 4) {
+    spawnPairAt(pt.x, pt.y, true);
+  }
+});
+
+// Control listeners
+$('stageBar').addEventListener('click', e => {
+  const b = e.target.closest('[data-stage]');
+  if (!b) return;
+  S.stage = Number(b.dataset.stage);
+  S.showAllControls = false;
+  applyParams(STAGES[S.stage].preset, true);
+  renderStages();
+});
+$('btnAllControls').onclick = () => {
+  S.showAllControls = !S.showAllControls;
+  applyStageFocus();
+};
+$('btnLoadStagePreset').onclick = () => {
+  applyParams(STAGES[S.stage].preset, true);
+  renderStages();
+  addMsg('sys', `Reset Stage ${S.stage + 1} (${STAGES[S.stage].short}) to its starting experiment.`);
+};
+$('btnAskStageAI').onclick = () => {
+  const q = STAGES[S.stage].aiDemo;
+  pendingQuiz = null;
+  addMsg('u', q);
+  askAI(q, null, true);
+};
+$('poeeChoices').addEventListener('click', e => {
+  const b = e.target.closest('[data-choice]');
+  if (!b) return;
+  Object.assign(POEE_STATE[S.stage], { choice: b.dataset.choice, done: false, feedback: '' });
+  renderStages();
+  $('poeeChoices').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+});
+for (const [id, field] of [['poeeInput','note'], ['observeInput','observation']]) {
+  $(id).addEventListener('input', e => {
+    Object.assign(POEE_STATE[S.stage], { [field]: e.target.value, done: false, feedback: '' });
+    $('poeeFeedback').className = 'poee-feedback';
+    $('poeeSummary').textContent = 'Predict & Check Understanding';
+    const badge = $('stageBar').querySelector('.active .stage-num');
+    if (badge) badge.textContent = S.stage + 1;
+    $('stageBar').querySelector('.active')?.classList.remove('done');
+    applyStageFocus();
+  });
+}
+$('btnCheckPOEE').onclick = checkPOEE;
+
+$('chkWhiteLight').onchange = e => applyParams({ whiteLight: e.target.checked });
+$('rngLambda').oninput = e => applyParams({ whiteLight: false, lambda: Number(e.target.value) });
+$('chkARC').onchange = e => applyParams({ arc: e.target.checked });
+$('rngGrid').oninput = e => applyParams({ gridPct: Number(e.target.value) });
+$('chkJunction').onchange = e => applyParams({ junction: e.target.checked }, true);
+$('rngDoping').oninput = e => applyParams({ logNA: Number(e.target.value) });
+$('rngBias').oninput = e => applyParams({ bias: Number(e.target.value) });
+$('rngTau').oninput = e => applyParams({ tauSlider: Number(e.target.value) });
+$('rngPass').oninput = e => applyParams({ passSlider: Number(e.target.value) });
+$('chkBSF').onchange = e => applyParams({ bsf: e.target.checked });
+$('btnSetMPP').onclick = () => {
+  if (!S.junction) { addMsg('sys', 'Turn ON the p–n Junction first to generate voltage & power!'); return; }
+  applyParams({ bias: +P.Vmp.toFixed(2) });
+};
+$('btnPlay').onclick = () => applyParams({ playing: !S.playing });
+$('btnSlow').onclick = () => applyParams({ slowMo: !S.slowMo });
+$('btnTrails').onclick = () => applyParams({ showTrails: !S.showTrails });
+$('btnIons').onclick = () => applyParams({ showIons: !S.showIons });
+$('btnDropPair').onclick = () => {
+  const g = currentGeo();
+  spawnPairAt(GEO.x0 + 220 + Math.random() * 420, g.baseY + g.baseH * 0.45, true);
+};
+
+/* Bright / Dark Theme Toggle */
+const THEME_STORE = 'cs-solar-theme';
+function applyTheme(theme) {
+  const t = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  const btn = $('btnTheme');
+  if (btn) btn.textContent = t === 'dark' ? '☀ Light' : '🌙 Dark';
+  try { localStorage.setItem(THEME_STORE, t); } catch {}
+  if (P && P.losses) drawAux();
+}
+$('btnTheme').onclick = () => applyTheme(isDarkTheme() ? 'light' : 'dark');
+try { applyTheme(localStorage.getItem(THEME_STORE) || 'light'); } catch { applyTheme('light'); }
+
+document.querySelectorAll('[data-preset]').forEach(btn => btn.onclick = () => {
+  const presets = {
+    bare: { whiteLight: true, arc: false, gridPct: 18, junction: true, logNA: 15.2, bias: 0.25, tauSlider: 18, passSlider: 15, bsf: false, vizTab: 'losses' },
+    no_junction: { whiteLight: true, arc: true, gridPct: 5, junction: false, logNA: 16.0, bias: 0, tauSlider: 65, passSlider: 80, bsf: false, vizTab: 'bands' },
+    blue_trap: { whiteLight: false, lambda: 420, arc: true, gridPct: 5, junction: true, logNA: 16.0, bias: 0, tauSlider: 80, passSlider: 10, bsf: true, selectedLayer: 'emitter' },
+    red_deep: { whiteLight: false, lambda: 930, arc: true, gridPct: 5, junction: true, logNA: 16.0, bias: 0, tauSlider: 15, passSlider: 85, bsf: false, selectedLayer: 'base' },
+    modern: { whiteLight: true, arc: true, gridPct: 5, junction: true, logNA: 16.4, bias: 0.60, tauSlider: 92, passSlider: 95, bsf: true, vizTab: 'jv' }
+  };
+  applyParams(presets[btn.dataset.preset], true);
+});
+
+$('vizTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-viz]');
+  if (!b) return;
+  applyParams({ vizTab: b.dataset.viz });
+});
+
+/* ==================== 6. GOOGLE GEMINI API + OFFLINE COACH ==================== */
+const KEY_STORE = 'cs-solar-gemini-key';
+const SPEED_STORE = 'cs-solar-ai-speed';
+try {
+  const savedKey = sessionStorage.getItem(KEY_STORE);
+  if (savedKey) $('geminiKey').value = savedKey;
+} catch {}
+
+function updateAIBadge() {
+  const hasKey = !!$('geminiKey').value.trim();
+  const b = $('aiModeBadge');
+  b.textContent = hasKey ? `Gemini Live · ${$('geminiModel').value}${aiSpeed() === 'fast' ? ' · ⚡' : ' · 🧠'}` : 'Offline Coach';
+  b.classList.toggle('offline', !hasKey);
+}
+try { $('aiSpeed').value = localStorage.getItem(SPEED_STORE) === 'deep' ? 'deep' : 'fast'; } catch {}
+$('aiSpeed').onchange = () => {
+  try { localStorage.setItem(SPEED_STORE, aiSpeed()); } catch {}
+  updateAIBadge();
+};
+$('geminiModel').addEventListener('change', updateAIBadge);
+$('btnAICfg').onclick = () => $('aiCfg').classList.toggle('show');
+$('btnSaveKey').onclick = async () => {
+  const hasKey = !!$('geminiKey').value.trim();
+  try { sessionStorage.setItem(KEY_STORE, $('geminiKey').value.trim()); } catch {}
+  updateAIBadge();
+  $('aiCfg').classList.remove('show');
+  addMsg('sys', hasKey ? 'Connected to Google Gemini API! Ask a question or try a Demo chip.' : 'Using built-in offline physics coach.');
+  if (hasKey) {
+    const list = await fetchGeminiModels(true);
+    if (list.length) addMsg('sys', `Loaded ${list.length} Gemini models for your key (using ${$('geminiModel').value}). Change it under ⚙ API Key — models marked ⚡ answer fastest.`);
+  }
+};
+$('btnClearKey').onclick = () => {
+  $('geminiKey').value = '';
+  try { sessionStorage.removeItem(KEY_STORE); } catch {}
+  updateAIBadge();
+};
+
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderLatexFallback(tex, displayMode) {
+  let s = String(tex || '').trim();
+  // Unwrap \text{...}, \mathrm{...}, \mathbf{...}, \mathit{...}
+  for (let i = 0; i < 4; i++) {
+    s = s.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, '$1');
+  }
+  const grp = '((?:[^{}]|\\{[^{}]*\\})+)';
+  s = s.replace(new RegExp('\\\\vec\\{' + grp + '\\}', 'g'), '$1⃗');
+  s = s.replace(new RegExp('\\\\sqrt\\{' + grp + '\\}', 'g'), '√($1)');
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(new RegExp('\\\\frac\\{' + grp + '\\}\\{' + grp + '\\}', 'g'), (_, a, b) => `@@FRAC_S@@${a}@@FRAC_M@@${b}@@FRAC_E@@`);
+  }
+  const sym = {
+    '\\mu': 'μ', '\\lambda': 'λ', '\\eta': 'η', '\\tau': 'τ', '\\alpha': 'α', '\\beta': 'β',
+    '\\Delta': 'Δ', '\\delta': 'δ', '\\pi': 'π', '\\sigma': 'σ', '\\Omega': 'Ω', '\\omega': 'ω',
+    '\\phi': 'φ', '\\Phi': 'Φ', '\\epsilon': 'ε', '\\varepsilon': 'ε', '\\times': '×', '\\cdot': '·',
+    '\\approx': '≈', '\\le': '≤', '\\leq': '≤', '\\ge': '≥', '\\geq': '≥', '\\neq': '≠', '\\pm': '±',
+    '\\rightarrow': '→', '\\to': '→', '\\leftarrow': '←', '\\leftrightarrow': '↔', '\\infty': '∞',
+    '\\,': ' ', '\\;': ' ', '\\:': ' ', '\\!': '', '\\ ': ' ', '\\%': '%', '\\left': '', '\\right': ''
+  };
+  for (const [k, v] of Object.entries(sym)) s = s.split(k).join(v);
+  s = escHtml(s);
+  s = s.replace(/@@FRAC_S@@([\s\S]*?)@@FRAC_M@@([\s\S]*?)@@FRAC_E@@/g, '<span class="m-frac"><span>$1</span><span>$2</span></span>');
+  // Subscripts & superscripts
+  s = s.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>').replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
+  s = s.replace(/_([A-Za-z0-9+\-]+)/g, '<sub>$1</sub>').replace(/\^([A-Za-z0-9+\-]+)/g, '<sup>$1</sup>');
+  s = s.replace(/[{}]/g, '');
+  return displayMode ? `<span class="math-block">${s}</span>` : `<span class="math-inline">${s}</span>`;
+}
+
+function renderMathSpan(tex, displayMode) {
+  try {
+    if (window.katex?.renderToString) {
+      return window.katex.renderToString(tex, { displayMode, throwOnError: false, strict: false });
+    }
+  } catch {}
+  return renderLatexFallback(tex, displayMode);
+}
+
+function formatMathAndMarkdown(raw) {
+  const mathTokens = [];
+  const hold = (tex, disp) => {
+    const idx = mathTokens.length;
+    mathTokens.push(renderMathSpan(tex, disp));
+    return `@@MATH_${idx}@@`;
+  };
+  // Protect display math ($$...$$ and \[...\]) then inline math ($...$ and \(...\))
+  let s = String(raw ?? '');
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => hold(m, true));
+  s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => hold(m, true));
+  s = s.replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => hold(m, false));
+  s = s.replace(/(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)\$/g, (_, m) => hold(m, false));
+
+  // Escape HTML, format inline markdown, paragraphs & lists
+  s = escHtml(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>');
+
+  const blocks = s.split(/\n{2,}/).map(block => {
+    const lines = block.split('\n').filter(l => l.trim() !== '');
+    if (lines.length && lines.every(l => /^\s*(?:[-*•]|\d+\.)\s+/.test(l))) {
+      return '<ul>' + lines.map(l => `<li>${l.replace(/^\s*(?:[-*•]|\d+\.)\s+/, '')}</li>`).join('') + '</ul>';
+    }
+    return `<p>${lines.join('<br>')}</p>`;
+  }).join('');
+
+  return blocks.replace(/@@MATH_(\d+)@@/g, (_, i) => mathTokens[Number(i)] || '');
+}
+
+function setRichMessage(el, text, actionNote = '') {
+  if (el._thinkTimer) { clearInterval(el._thinkTimer); el._thinkTimer = null; }
+  el.innerHTML = formatMathAndMarkdown(text);
+  el.dataset.raw = text + (actionNote ? `\n[Lab updated: ${actionNote}]` : ''); // plain text kept for the notebook export
+  if (text) setMessageTime(el,new Date().toISOString()); // last update = when the reply finished streaming
+  if (actionNote) {
+    const p = document.createElement('div');
+    p.className = 'action-pill';
+    p.textContent = '⚡ Lab Updated: ' + actionNote;
+    el.appendChild(p);
+  }
+  $('aiLog').scrollTop = $('aiLog').scrollHeight;
+}
+
+function startThinkingAnim(el, customLabel = null) {
+  const phrases = customLabel
+    ? [customLabel, 'Checking carrier physics', 'Reviewing your reasoning']
+    : ['Analyzing your solar cell', 'Checking carrier physics', 'Preparing explanation'];
+  let idx = 0;
+  el.innerHTML = `<div class="ai-thinking"><span class="ai-orbit" aria-hidden="true"></span><span class="ai-think-text"><span class="ai-think-label">${escHtml(phrases[0])}</span><span class="ai-dots"><i></i><i></i><i></i></span></span></div>`;
+  if (el._thinkTimer) clearInterval(el._thinkTimer);
+  el._thinkTimer = setInterval(() => {
+    idx = (idx + 1) % phrases.length;
+    const lbl = el.querySelector('.ai-think-label');
+    if (lbl) lbl.textContent = phrases[idx];
+    else { clearInterval(el._thinkTimer); el._thinkTimer = null; }
+  }, 1500);
+}
+
+function setMessageTime(el,iso) {
+  el.dataset.ts=iso;
+  el.dataset.displayTime=new Date(iso).toLocaleString();
+}
+function addMsg(role, text, actionNote = '') {
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  if (role === 'u') { d.textContent = text; d.dataset.raw = text; setMessageTime(d,new Date().toISOString()); }
+  else setRichMessage(d, text, actionNote);
+  $('aiLog').appendChild(d);
+  $('aiLog').scrollTop = $('aiLog').scrollHeight;
+  return d;
+}
+
+function buildStateSummary() {
+  const topLoss = [...P.losses].filter(l => !/^(Useful|Thermal|Voltage|Transmitted)/.test(l.label)).sort((a, b) => b.pct - a.pct)[0];
+  return `LIVE SOLAR CELL SIMULATOR STATE (Section 6.1.2 c-Si cross-section):
+- Selected layer: ${LAYERS[S.selectedLayer]?.name || S.selectedLayer}
+- Visible plot: ${visiblePlot()}
+- Stage: ${S.stage + 1} (${STAGES[S.stage].short})
+- Light: ${S.whiteLight ? 'Full AM1.5G Sunlight' : `Monochromatic ${S.lambda} nm (${(1240 / S.lambda).toFixed(2)} eV vs Si bandgap 1.12 eV)`}
+- Front Metal Grid coverage: ${S.gridPct}% (Rs = ${P.Rs.toFixed(2)} Ohm*cm^2)
+- Anti-Reflection Coating (ARC): ${S.arc ? 'ON (4% reflection)' : 'OFF (32% reflection)'}
+- p-n Junction / Built-in Electric Field: ${S.junction ? `ON (Vbi=${P.Vbi.toFixed(2)} V, SCR width=${P.Wum.toFixed(2)} um)` : 'OFF (plain silicon slab)'}
+- Operating Bias V: ${S.bias.toFixed(2)} V (Voc=${P.Voc.toFixed(2)} V, Vmp=${P.Vmp.toFixed(2)} V)
+- Crystal Lifetime tau_n: ${P.tauUs.toFixed(1)} us (Diffusion length Ln=${Math.round(P.LnUm)} um vs 180 um wafer)
+- Front Passivation: ${S.passSlider}/100 · Rear BSF: ${S.bsf ? 'ON' : 'OFF'}
+- Output: J=${P.Jop.toFixed(1)} mA/cm^2 (Jsc=${P.Jsc.toFixed(1)}), Efficiency=${P.eff.toFixed(1)}% (MPP max ${P.effMpp.toFixed(1)}%), Collection=${P.colPct}%
+- Biggest avoidable loss: ${topLoss ? `${topLoss.label} (${topLoss.pct.toFixed(1)}%)` : 'none'}`;
+}
+
+function executeAIAction(act) {
+  if (!act || typeof act !== 'object') return '';
+  const patch = {}, notes = [];
+  if (typeof act.whiteLight === 'boolean') { patch.whiteLight = act.whiteLight; notes.push(act.whiteLight ? 'Full Sunlight' : 'Single Color'); }
+  if (Number.isFinite(act.lambda)) { patch.lambda = Math.max(380, Math.min(1220, Math.round(act.lambda))); patch.whiteLight = false; notes.push(`λ=${patch.lambda} nm`); }
+  if (typeof act.arc === 'boolean') { patch.arc = act.arc; notes.push(`ARC ${act.arc ? 'ON' : 'OFF'}`); }
+  if (Number.isFinite(act.gridPct)) { patch.gridPct = Math.max(1, Math.min(22, Math.round(act.gridPct))); notes.push(`Grid ${patch.gridPct}%`); }
+  if (typeof act.junction === 'boolean') { patch.junction = act.junction; notes.push(`p–n Junction ${act.junction ? 'ON' : 'OFF'}`); }
+  if (Number.isFinite(act.tauSlider)) { patch.tauSlider = Math.max(0, Math.min(100, Math.round(act.tauSlider))); notes.push(`Lifetime=${patch.tauSlider}%`); }
+  if (Number.isFinite(act.passSlider)) { patch.passSlider = Math.max(0, Math.min(100, Math.round(act.passSlider))); notes.push(`Passivation=${patch.passSlider}%`); }
+  if (typeof act.bsf === 'boolean') { patch.bsf = act.bsf; notes.push(`BSF ${act.bsf ? 'ON' : 'OFF'}`); }
+  if (typeof act.slowMo === 'boolean') { patch.slowMo = act.slowMo; if (act.slowMo) notes.push('Slow-Mo'); }
+  if (typeof act.showIons === 'boolean') { patch.showIons = act.showIons; }
+  if (typeof act.vizTab === 'string' && ['bands', 'losses', 'jv'].includes(act.vizTab)) { patch.vizTab = act.vizTab; }
+  if (typeof act.highlightLayer === 'string' && LAYERS[act.highlightLayer]) { patch.selectedLayer = act.highlightLayer; notes.push(`Focus: ${LAYERS[act.highlightLayer].name.split('(')[0].trim()}`); }
+  if (Object.keys(patch).length) applyParams(patch, !!act.resetParticles);
+  return notes.join(' · ');
+}
+
+// Offline answer keys for the quiz chips (index = stage)
+const QUIZ_KEYS = [
+  'A solid metal sheet would block nearly all sunlight, so almost no photons reach the silicon and the current drops to about zero. The grid is a compromise: enough fingers to carry the current with low resistance, few enough to let most of the light in.',
+  'The **900 nm near-infrared photon** is absorbed deeper. Silicon absorbs weakly near its bandgap ($\\alpha \\approx 300\\text{ cm}^{-1}$, about $30\\text{ }\\mu\\text{m}$ average depth), while the 420 nm blue photon is absorbed within about $0.2\\text{ }\\mu\\text{m}$ ($\\alpha \\approx 5\\times10^4\\text{ cm}^{-1}$).',
+  'The force on an electron is $F = -qE$, so with $E$ pointing DOWN the electron is pushed **UP** into the $n^+$ emitter and collected by the front metal grid.',
+  'Raise **Crystal Lifetime** $\\tau_n$ (a longer diffusion length $L_n$ lets more electrons reach the junction) and turn ON the **Rear BSF** (it reflects electrons away from the rear contact).',
+  'With very few fingers, current must travel far through the thin emitter, so the series resistance $R_s$ rises. That lowers the fill factor and the power at the MPP by more than the small extra light adds. Compare "Max at MPP" at 1% and 5%.'
+];
+let pendingQuiz = null;
+
+function requestsDemo(q) {
+  return /^(?:please\s+)?(?:demo\b|demonstrate\b|show me how to change\b|show me why poor front passivation\b|switch the simulator\b|run (?:a |the )?demo\b)/i.test(q.trim());
+}
+
+function offlineCoachReply(q, allowDemo = requestsDemo(q)) {
+  const runDemo = action => allowDemo ? executeAIAction(action) : '';
+  const ql = q.toLowerCase();
+  if (ql.includes('layer i currently have selected')) return {text: LAYERS[S.selectedLayer].name + ': ' + LAYERS[S.selectedLayer].desc, note:''};
+  if (ql.includes('current plot')) return {text: visiblePlot() + ' · ' + (visiblePlot() === 'Cross-section' ? LAYERS[S.selectedLayer].desc : ({bands:'Compare band bending with the junction switched off and on.',losses:'Compare the loss shares before and after changing one control.',jv:'Compare power at your selected voltage with power at the maximum power point.'})[S.vizTab]), note:''};
+  if (pendingQuiz !== null) {
+    const idx = pendingQuiz;
+    pendingQuiz = null;
+    return {
+      text: `Thanks! Compare your answer with the **key idea**:\n\n${QUIZ_KEYS[idx] || QUIZ_KEYS[0]}\n\nDid your answer name the same cause and effect? If not, test it in the simulator.`,
+      note: ''
+    };
+  }
+  const checkpoint = STAGES.findIndex(stage => stage.poeeQ.toLowerCase() === ql.trim());
+  if (checkpoint >= 0) {
+    return { text: 'Make your prediction first. ' + STAGES[checkpoint].task + ' ' + checkpointHints[checkpoint][1], note: '' };
+  }
+  if (/grid|coverage/.test(ql) && /jsc|short.circuit|5%|22%|1%|maximum power/.test(ql)) {
+    const mpp = /maximum power|mpp|efficiency/.test(ql);
+    const reading = mpp ? 'efficiency at maximum power (' + P.effMpp.toFixed(1) + '%)' : 'short-circuit current density (' + P.Jsc.toFixed(1) + ' mA/cm²)';
+    return {text: 'At the current grid coverage of ' + S.gridPct + '%, read ' + reading + '. ' +
+      (mpp ? 'Compare 5% and 1% under full sunlight, keeping the other controls fixed. How do shading and series resistance affect your two readings?' :
+      'Compare 5% and 22% with the other controls fixed. How does the grid shadow change the light entering the silicon?'), note:''};
+  }
+  if (/summarize.*steps/.test(ql)) return {text:'Follow one absorbed photon: it creates an electron–hole pair, carriers move through the silicon, the junction separates carriers that reach it, and the contacts collect charge. Use your recorded current and voltage to explain how collection produced electrical power in your design.',note:''};
+  if (/front (surface|passivation)|poor front passivation|arc (and|&) passivation|reflect|passivat/.test(ql) && !/quick beginner check/.test(ql)) {
+    if (allowDemo) {
+      const note = runDemo({whiteLight:false,lambda:420,arc:true,passSlider:10,vizTab:'losses',highlightLayer:'arc',resetParticles:true});
+      return {text:'The demo uses 420 nm light with poor front passivation. Record the front recombination loss. Raise only Front Passivation and compare the same loss again. What happened to carriers generated near the surface?',note};
+    }
+    return {text:'The anti-reflection coating changes how much light enters silicon. Front passivation lowers the chance that carriers recombine at surface defects after absorption. To separate the effects, change one control at a time and compare reflection with front recombination in the loss chart.',note:''};
+  }
+  if (ql.includes('1180') && !ql.includes('excess')) {
+    const note = runDemo({ whiteLight: false, lambda: 1180, highlightLayer: 'base', resetParticles: true });
+    return {
+      text: `At 1180 nm in this model:\n• Each photon carries only **$E = 1.05\\text{ eV}$**, which is **below** silicon's **$1.12\\text{ eV}$ bandgap**.\n• Because it lacks the minimum energy to kick an electron free from a silicon bond, the wafer is transparent to it — photons pass straight through!\n\nTry sliding $\\lambda$ down to 1000 nm next — when do electron–hole pairs start appearing?`,
+      note
+    };
+  }
+  if (ql.includes('quick beginner check') || ql.includes('capstone engineering question')) {
+    const quizzes = [
+      'Stage 1 Check: If you replaced the thin front metal grid fingers with a solid sheet of metal across the whole top, what would happen to the solar cell current and why?',
+      'Stage 2 Check: A 420 nm blue photon (2.95 eV) and a 900 nm near-infrared photon (1.38 eV) both enter silicon. Which one creates its electron–hole pair deeper in the p-type base, and why?',
+      'Stage 3 Check: Inside the Space-Charge Region, the built-in electric field points DOWNWARD. Which direction does it push a negatively charged electron ($e^-$), and which layer collects it?',
+      'Stage 4 Check: Suppose your near-infrared-generated electrons keep dying near the back contact. Which two controls should you upgrade to rescue them?',
+      'Capstone Check: Why does lowering Front Metal Grid coverage all the way to 1% sometimes LOWER efficiency even though more sunlight enters the silicon?'
+    ];
+    pendingQuiz = S.stage;
+    return { text: `**${quizzes[S.stage] || quizzes[0]}**\n\nType your answer in the chat box below. With Gemini connected, it will check your reasoning; in Offline mode I’ll show the key idea so you can check yourself.`, note: '' };
+  }
+  if (ql.includes('thick')) {
+    const note = runDemo({ highlightLayer: 'base' });
+    return {
+      text: `The two layers have opposite jobs:\n• **$p$-type base (~180 µm):** silicon absorbs red and near-infrared light weakly. A 900 nm photon travels about $30\\text{ }\\mu\\text{m}$ on average, and 1000 nm light more than $100\\text{ }\\mu\\text{m}$, so a thick base is needed to catch them.\n• **$n^+$ emitter (< 1 µm):** it is so heavily doped that carriers recombine quickly there, so it is kept thin. That keeps the junction close to the surface, where blue light is absorbed.\n\nCheck it: in Stage 2, compare the Penetration Depth KPI at 420 nm and 900 nm.`,
+      note
+    };
+  }
+  if (ql.includes('bandgap') && (ql.includes('analogy') || ql.includes('what is'))) {
+    return {
+      text: `Think of the **bandgap** as a step an electron must climb to break free:\n• In silicon the step is **$E_g = 1.12\\text{ eV}$**. One photon must deliver at least that much energy: $E = 1240/\\lambda$, so $\\lambda \\le 1107\\text{ nm}$.\n• A photon below the step (e.g. 1180 nm, 1.05 eV) cannot lift the electron at all, no matter how many arrive, so silicon is transparent to it.\n• A photon above the step frees **one** electron–hole pair; any extra energy is lost as heat.\n\nTry it: slide λ from 1000 nm to 1150 nm and watch when pairs stop appearing.`,
+      note: ''
+    };
+  }
+  if (!ql.includes('doping') && (ql.includes('toward voc') || (ql.includes('voltage') && ql.includes('space-charge')))) {
+    const note = runDemo({ vizTab: 'bands', highlightLayer: 'scr' });
+    return {
+      text: `Raising the operating voltage is like lowering a dam:\n• Forward bias $V$ lowers the band hill from $qV_{bi}$ to $q(V_{bi} - V)$, so the built-in field and the Space-Charge Region shrink.\n• With a lower hill, more electrons spill back over it (the forward diode current), cancelling part of the photocurrent.\n• At $V_{oc} = ${P.Voc.toFixed(2)}\\text{ V}$ the two currents cancel exactly, so $J = 0$.\n\nTry it: drag Operating Voltage from 0 V toward $V_{oc}$ and watch the hill and the current $J$ fall.`,
+      note
+    };
+  }
+  if (ql.includes('light bulb') || ql.includes('electrical loop')) {
+    return {
+      text: `Follow one electron around the circuit:\n1. A photon frees an electron–hole pair in the silicon.\n2. The built-in field sends the electron UP into the $n^+$ emitter; it flows sideways to a grid finger and out of the **front (−) terminal**.\n3. It travels through the wire and gives up energy in the bulb ($P = J \\times V$ per cm²).\n4. It re-enters at the **rear (+) contact** and fills a hole that the field pushed DOWN through the $p$-base.\n\nSo the cell works like a pump: sunlight lifts electrons to a higher energy, and the load is where they release it.`,
+      note: ''
+    };
+  }
+  if (ql.includes('electron') && ql.includes('hole') && (ql.includes('what') || ql.includes('new'))) {
+    return {
+      text: `Great beginner question!\n• **Blue electron ($e^-$):** An electron knocked free from a silicon atom by sunlight, carrying negative charge.\n• **Red hole ($h^+$):** The empty bonding spot left behind where the electron used to be — it behaves just like a mobile positive charge!\n• Together they form an **electron–hole pair**; the solar cell’s job is to separate them before they meet again (recombine).`,
+      note: ''
+    };
+  }
+  if (ql.includes('extra energy') || ql.includes('excess') || ql.includes('thermal') || ql.includes('50%') || ql.includes('100%')) {
+    return {
+      text: `Every photon above silicon’s **$1.12\\text{ eV}$ bandgap** frees at most **one** electron–hole pair.\n• For a blue photon ($2.95\\text{ eV}$), the extra $2.95 - 1.12 = 1.83\\text{ eV}$ quickly turns into lattice vibrations (**heat / thermalization**).\n• Meanwhile, infrared photons below $1.12\\text{ eV}$ pass straight through. Those two fundamental limits cap single-junction silicon near **~29%** (Shockley–Queisser limit).`,
+      note: ''
+    };
+  }
+  if (ql.includes('diffusion length') || ql.includes('tau_n') || ql.includes('recombination physically') || ql.includes('during recombination')) {
+    return {
+      text: `Think of carrier collection as a race:\n• **Recombination** (orange flash) happens when a freed electron falls back into an empty hole, turning its energy back into heat.\n• **Lifetime ($\\tau_n$)** is how long a minority electron survives before recombining; **diffusion length** $L_n = \\sqrt{D_n \\tau_n}$ is how far it can travel.\n• Right now $L_n = ${Math.round(P.LnUm)}\\text{ }\\mu\\text{m}$ vs. a $180\\text{ }\\mu\\text{m}$ wafer — when $L_n \\gg 180\\text{ }\\mu\\text{m}$, most deep electrons win the race to the junction!`,
+      note: ''
+    };
+  }
+  if (ql.includes('bsf') || ql.includes('rear')) {
+    const note = runDemo({ whiteLight: false, lambda: 920, bsf: true, highlightLayer: 'bsf', vizTab: 'losses', resetParticles: true });
+    return {
+      text: `With near-infrared illumination and the rear BSF enabled:\n• Near-infrared photons can penetrate deeper into the bulk of the $180\\text{ }\\mu\\text{m}$ base.\n• Without BSF, electrons touching the bare rear metal recombine immediately.\n• The heavily doped $p^+$ **Back-Surface Field (BSF)** acts like a gentle electric mirror (green bounce!) that reflects stray electrons back up toward the junction while still letting holes exit.`,
+      note
+    };
+  }
+  if (ql.includes('mpp') || ql.includes('fill factor') || ql.includes('power peak') || ql.includes('0 v')) {
+    return {
+      text: `Electrical power is **$P = J \\times V$**:\n• At **$V = 0\\text{ V}$** (short-circuit), current is highest ($J_{sc} = ${P.Jsc.toFixed(1)}\\text{ mA/cm}^2$), but $P = J \\times 0 = 0$.\n• At **$V = V_{oc}$** ($${P.Voc.toFixed(2)}\\text{ V}$), the forward bias cancels net collection so $J = 0$ and $P = 0$.\n• Power peaks at the **Maximum Power Point (MPP)** ($V_{mp} = ${P.Vmp.toFixed(2)}\\text{ V}$, $\\eta = ${P.effMpp.toFixed(1)}\\%$), and **Fill Factor ($FF = ${(P.FF * 100).toFixed(0)}\\%$)** measures how "square" the J–V knee is!`,
+      note: ''
+    };
+  }
+  if (ql.includes('doping') || /\bions\b/.test(ql) || ql.includes('band hill') || ql.includes('go up') || ql.includes('electrons up')) {
+    const note = runDemo({ junction: true, showIons: true, vizTab: 'bands', highlightLayer: 'scr' });
+    return {
+      text: `Look at the **Space-Charge Region** and **Energy Band Hill**:\n• Fixed positive donor ions ($\\oplus$) on top and negative acceptor ions ($\\ominus$) on the bottom create a downward built-in electric field $\\vec{E}_{bi}$.\n• Because electrons have negative charge ($F = -qE$), they are swept **UP** (sliding downhill on $E_c$ into the $n^+$ emitter), while positive holes ($F = +qE$) are swept **DOWN** (floating uphill on $E_v$ into the $p$-base).\n• Higher base doping ($N_A$) narrows the SCR but increases built-in voltage ($V_{bi}$ and $V_{oc}$).`,
+      note
+    };
+  }
+  // Word-boundary match: "explain" must not trigger the plain-silicon (junction OFF) demo
+  if (ql.includes('junction') || ql.includes('electric field') || /\bplain\b/.test(ql)) {
+    const act = { junction: false, whiteLight: true, showIons: true, vizTab: 'bands', highlightLayer: 'scr', resetParticles: true };
+    const note = runDemo(act);
+    return {
+      text: `For the junction-off comparison in this model:\n1. Photons still free blue electrons and red holes in silicon.\n2. Without a built-in electric field, pairs just wander randomly and flash/recombine—net current is 0!\n3. Now flip "p–n Junction" back ON and check the Energy Band Hill below: the Space-Charge Region acts like a one-way slide, sweeping electrons UP to the n⁺ emitter and holes DOWN to the rear contact.\n\nTry toggling p–n Junction ON now—how much does efficiency jump?`,
+      note
+    };
+  }
+  if (!allowDemo && /blue|near-infrared|wavelength|absorption depth/.test(ql)) {
+    return {text:'Silicon absorbs 420 nm light strongly, so most absorption occurs near the illuminated surface. At 900 nm the absorption coefficient is smaller, and absorption extends deeper. Compare the penetration-depth readout for those two wavelengths.',note:''};
+  }
+  if (ql.includes('blue') || ql.includes('near-infrared') || ql.includes('red') || ql.includes('depth') || ql.includes('wavelength') || ql.includes('bandgap')) {
+    const isRed = !S.whiteLight && S.lambda === 420;
+    const act = isRed
+      ? { whiteLight: false, lambda: 900, highlightLayer: 'base', resetParticles: true }
+      : { whiteLight: false, lambda: 420, highlightLayer: 'emitter', resetParticles: true };
+    const note = runDemo(act);
+    return {
+      text: isRed
+        ? `Now watch 900 nm near-infrared light (1.38 eV): silicon absorbs this wavelength less strongly than blue light, so photons penetrate deep into the p-type base before creating electron–hole pairs. Those deep electrons must diffuse a long way upward to reach the junction!\n\nTry dragging λ past 1110 nm next—why do infrared photons pass right through?`
+        : `Watch 420 nm blue light (2.95 eV): silicon absorbs high-energy blue photons very strongly right near the top surface (n⁺ emitter). Click this chip again to compare with deep-penetrating 900 nm near-infrared light!`,
+      note
+    };
+  }
+  if (ql.includes('losses') || ql.includes('recombining') || ql.includes('dying')) {
+    const rec = P.losses.filter(l => l.label.endsWith('Recombination')).sort((a, b) => b.pct - a.pct)[0];
+    const fixes = { 'Front Recombination': 'raise Front Passivation', 'Bulk Recombination': 'raise Crystal Lifetime τ_n', 'Rear Recombination': 'turn ON the Rear BSF' };
+    const note = runDemo({ vizTab: 'losses' });
+    return {
+      text: `Right now your biggest recombination loss is **${rec.label} (${rec.pct.toFixed(1)}% of incoming light energy)**.\n• **Front:** carriers made by blue light die at a poorly passivated top surface.\n• **Bulk:** deep carriers recombine at crystal defects before diffusing to the junction (short $\\tau_n$).\n• **Rear:** electrons that reach a bare metal back contact recombine there.\n\nTo save them: **${S.junction ? fixes[rec.label] : 'turn ON the p–n junction first'}**, then watch that bar shrink.`,
+      note
+    };
+  }
+  if (ql.includes('boost') || ql.includes('upgrade') || ql.includes('20%') || ql.includes('biggest') || ql.includes('review')) {
+    let tip = '';
+    if (!S.junction) tip = 'Your biggest issue is that the p–n Junction is OFF—turn it ON to create the built-in electric field!';
+    else if (!S.arc) tip = 'Turning ON the Anti-Reflection Coating (ARC) immediately stops ~28% of sunlight from bouncing off the top!';
+    else if (S.gridPct > 9) tip = `Your Front Metal Grid covers ${S.gridPct}% of the top—lowering it toward 4–6% lets much more sunlight in without making series resistance too high.`;
+    else if (S.tauSlider < 60) tip = `Your crystal lifetime $\\tau_n$ is low ($L_n = ${Math.round(P.LnUm)}\\text{ }\\mu\\text{m}$ vs. $180\\text{ }\\mu\\text{m}$ wafer), so deep base electrons recombine before reaching the junction. Raising Crystal Quality will boost $J_{sc}$ and $V_{oc}$!`;
+    else if (S.passSlider < 65) tip = 'Improving Front Passivation will save shallow blue-light carriers from recombining at the top surface.';
+    else if (!S.bsf) tip = 'Turn ON the Rear BSF! It acts as an electric mirror that bounces stray electrons back up toward the junction.';
+    else if (Math.abs(S.bias - P.Vmp) > 0.04) tip = `Your physics layers are great, but you are operating at ${S.bias.toFixed(2)} V instead of the Maximum Power Point (${P.Vmp.toFixed(2)} V). Click "Jump to Max Power (MPP)" to hit ${P.effMpp.toFixed(1)}%!`;
+    else tip = `Awesome engineering—you are at **${P.eff.toFixed(1)}% efficiency** (past the 20% target)! Notice how your ${S.gridPct}% grid balances low shading with low series resistance ($R_s = ${P.Rs.toFixed(2)}\\text{ }\\Omega\\cdot\\text{cm}^2$).`;
+    return { text: `Right now your cell is at $\\eta = ${P.eff.toFixed(1)}\\%$ ($J = ${P.Jop.toFixed(1)}\\text{ mA/cm}^2$, $V = ${P.Vop.toFixed(2)}\\text{ V}$).\n\n${tip}`, note: '' };
+  }
+  if (ql.includes('grid') || ql.includes('layer') || ql.includes('selected')) {
+    if (ql.includes('selected')) {
+      const info = LAYERS[S.selectedLayer] || LAYERS.grid;
+      const note = runDemo({ highlightLayer: S.selectedLayer });
+      return { text: `**${info.name}:** ${info.desc}\n\nKey relation: \`${info.eq}\`. Click any other layer on the cross-section to inspect it next!`, note };
+    }
+    if (ql.includes('grid') && /trade|solid|resistance/.test(ql) && !/walk|tour/.test(ql)) {
+      const note = runDemo({ highlightLayer: 'grid' });
+      return {
+        text: `The front grid balances two losses:\n• **Too much metal** shades the cell: each 1% of coverage blocks about 1% of the light, lowering $J_{sc}$. A solid sheet would block almost everything.\n• **Too little metal** forces current to travel far sideways through the thin emitter, so the series resistance $R_s$ rises. That bends the J–V knee and lowers fill factor and power at the MPP.\n• Right now: grid ${S.gridPct}%, $R_s = ${P.Rs.toFixed(2)}\\text{ }\\Omega\\cdot\\text{cm}^2$, best efficiency at MPP $= ${P.effMpp.toFixed(1)}\\%$.\n\nTry 1%, 5% and 22% and compare "Max at MPP" each time. Where is the peak?`,
+        note
+      };
+    }
+    const note = runDemo({ highlightLayer: ql.includes('grid') ? 'grid' : S.selectedLayer });
+    return {
+      text: `Here are the 7 layers from top to bottom:\n1. **Front Metal Grid:** thin fingers collect electrons while leaving most of the top open for sunlight (too few fingers raise resistance $R_s$; too many block light).\n2. **ARC + Passivation:** cuts reflection (32%→4%) and heals surface traps.\n3. **$n^+$ Emitter:** conducts collected electrons sideways into the grid.\n4. **Space-Charge Region:** its built-in electric field sweeps $e^-$ UP and $h^+$ DOWN.\n5. **$p$-Type Base:** thick (~180 µm) to absorb deep red light; minority $e^-$ diffuse up to the junction.\n6. **$p^+$ Back-Surface Field (BSF):** a thin, heavily doped layer whose energy step mirrors stray electrons back upward.\n7. **Rear Metal Contact:** collects holes and closes the circuit.`,
+      note
+    };
+  }
+  return {
+    text: `Here is what's happening on screen right now:\n• Light: ${S.whiteLight ? 'Full AM1.5G sunlight' : `${S.lambda} nm (${(1240 / S.lambda).toFixed(2)} eV)`}\n• Output: $\\eta = ${P.eff.toFixed(1)}\\%$, $J = ${P.Jop.toFixed(1)}\\text{ mA/cm}^2$, $V = ${P.Vop.toFixed(2)}\\text{ V}$, Collection = ${P.colPct}%\n• Key mechanism: ${S.junction ? 'The Space-Charge Region’s downward built-in field separates electrons up to the front grid and holes down to the rear contact.' : 'With the p–n junction OFF, freed pairs have no separator and recombine!'}`,
+    note: ''
+  };
+}
+
+let cachedGeminiModels = [];
+
+// Fastest first: flash-lite, then flash, then everything else, then pro
+function modelSpeedRank(id) {
+  if (/flash-lite/i.test(id)) return 0;
+  if (/flash/i.test(id)) return 1;
+  if (/pro/i.test(id)) return 3;
+  return 2;
+}
+function modelSpeedHint(id) {
+  return ['  ⚡ fastest', '  · fast', '', '  · deep, slower'][modelSpeedRank(id)];
+}
+
+async function fetchGeminiModels(silent = false) {
+  const key = $('geminiKey').value.trim();
+  if (!key) { if (!silent) addMsg('sys', 'Enter your Google Gemini API key first to load available models.'); return []; }
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
+    const j = await r.json().catch(() => ({}));
+    const list = (j.models || [])
+      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && /gemini/i.test(m.name || ''))
+      .map(m => String(m.name).replace(/^models\//, ''))
+      .filter(id => !/embedding|imagen|image|tts|audio|live|computer-use|robotics|veo|aqa/i.test(id))
+      .sort((a, b) => (modelSpeedRank(a) - modelSpeedRank(b)) || b.localeCompare(a, undefined, { numeric: true }));
+    if (list.length) {
+      cachedGeminiModels = list;
+      const sel = $('geminiModel'), prev = sel.value;
+      sel.innerHTML = list.map(id => `<option value="${escHtml(id)}">${escHtml(id)}${modelSpeedHint(id)}</option>`).join('');
+      sel.value = list.includes(prev) ? prev : list[0];
+      updateAIBadge();
+      if (!silent) addMsg('sys', `Loaded ${list.length} available Gemini models. Selected: ${sel.value}`);
+    }
+    return list;
+  } catch (err) {
+    if (!silent) addMsg('sys', 'Could not list models: ' + err.message);
+    return [];
+  }
+}
+
+$('btnFetchModels').onclick = () => fetchGeminiModels(false);
+
+// Recent coach conversation (Gemini "contents" format) so follow-ups such as quiz answers have context
+const chatHistory = [];
+const CHAT_HISTORY_MAX = 12; // 6 question/answer turns
+function rememberTurn(q, answer) {
+  chatHistory.push({ role: 'user', parts: [{ text: q }] }, { role: 'model', parts: [{ text: answer }] });
+  if (chatHistory.length > CHAT_HISTORY_MAX) chatHistory.splice(0, chatHistory.length - CHAT_HISTORY_MAX);
+}
+
+/* ---- Speed: thinking level, streaming, timeouts ---- */
+const FIRST_CHUNK_MS = { fast: 15000, deep: 45000 }; // no text by then → treat model as stuck and fall back
+const TOTAL_MS = 90000;                              // hard cap for one reply
+
+function aiSpeed() {
+  return $('aiSpeed')?.value === 'deep' ? 'deep' : 'fast';
+}
+
+// Gemini 3.x models think at a medium/high level by default, which is the main source of delay.
+// Fast mode asks for low thinking: thinkingLevel for Gemini 3+, thinkingBudget for Gemini 2.5.
+function thinkingConfigFor(model) {
+  if (aiSpeed() === 'deep') return null;
+  const id = String(model).toLowerCase();
+  if (/gemini-2\.5/.test(id)) return { thinkingBudget: id.includes('pro') ? 128 : 0 }; // 2.5 Pro cannot turn thinking off
+  if (/gemini-([3-9]|\d{2})/.test(id)) return { thinkingLevel: 'low' };
+  return null;
+}
+
+// Read a Server-Sent-Events body and call onText with the reply so far (thought summaries are skipped)
+async function readGeminiStream(response, onText, onFirstChunk) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '', text = '', finishReason = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+    for (const line of lines) {
+      if (!line.startsWith('data:')) continue;
+      let chunk;
+      try { chunk = JSON.parse(line.slice(5).trim()); } catch { continue; }
+      const cand = chunk?.candidates?.[0];
+      const piece = (cand?.content?.parts || []).filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('');
+      if (cand?.finishReason) finishReason = cand.finishReason;
+      if (piece) {
+        if (!text) onFirstChunk();
+        text += piece;
+        onText(text);
+      }
+    }
+  }
+  return { text, finishReason };
+}
+
+async function callGeminiOnce(model, key, baseBody, onText = () => {}, allowThinkingConfig = true) {
+  const thinkingConfig = allowThinkingConfig ? thinkingConfigFor(model) : null;
+  const body = thinkingConfig ? { ...baseBody, generationConfig: { ...(baseBody.generationConfig || {}), thinkingConfig } } : baseBody;
+  const ctrl = new AbortController();
+  let timedOut = false;
+  const abortWith = () => { timedOut = true; ctrl.abort(); };
+  let firstTimer = setTimeout(abortWith, FIRST_CHUNK_MS[aiSpeed()]);
+  const totalTimer = setTimeout(abortWith, TOTAL_MS);
+  const clearFirst = () => { clearTimeout(firstTimer); firstTimer = null; };
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body),
+      signal: ctrl.signal
+    });
+    if (!r.ok) {
+      clearFirst();
+      const data = await r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
+      // Some models reject a thinking setting: retry once without it rather than failing
+      if (r.status === 400 && thinkingConfig && /thinking/i.test(data?.error?.message || '')) {
+        return callGeminiOnce(model, key, baseBody, onText, false);
+      }
+      return { ok: false, status: r.status, data };
+    }
+    const { text, finishReason } = await readGeminiStream(r, onText, clearFirst);
+    if (!text) return { ok: false, status: 502, data: { error: { message: `Gemini returned no text (${finishReason || 'empty reply'}).` } } };
+    return { ok: true, status: 200, data: { candidates: [{ content: { parts: [{ text }] } }] } };
+  } catch (err) {
+    if (timedOut) return { ok: false, status: 408, data: { error: { message: `${model} timed out` } } };
+    throw err;
+  } finally {
+    if (firstTimer) clearTimeout(firstTimer);
+    clearTimeout(totalTimer);
+  }
+}
+
+// Show a streaming reply as it arrives, hiding any half-written <sim_action> command
+function renderPartialReply(el, partial) {
+  const cut = partial.indexOf('<sim_action');
+  setRichMessage(el, cut >= 0 ? partial.slice(0, cut) : partial);
+}
+
+function setThinkLabel(el, text) {
+  const lbl = el?.querySelector?.('.ai-think-label');
+  if (lbl) lbl.textContent = text;
+}
+
+function isGeminiBusy(res) {
+  const msg = res?.data?.error?.message || '';
+  return [408, 429, 500, 502, 503, 504].includes(res?.status)
+    || /high demand|overloaded|unavailable|quota|rate limit|resource_exhausted|try again later|timed out/i.test(msg);
+}
+
+function isGeminiRetired(res) {
+  const msg = res?.data?.error?.message || '';
+  return res?.status === 404 || /no longer available|not found|deprecated|unsupported/i.test(msg);
+}
+
+async function askAI(q, customSys=null, allowDemo=requestsDemo(q)) {
+  activeCoachCalls++;
+  $('saveJson').disabled=true;
+  try {return await answerStudent(q,customSys,allowDemo);}
+  finally {activeCoachCalls--; $('saveJson').disabled=activeCoachCalls>0;saveNotebook();}
+}
+async function answerStudent(q, customSys, allowDemo) {
+  const key = $('geminiKey').value.trim();
+  const wait = addMsg('a', '');
+  startThinkingAnim(wait);
+
+  if (!key) {
+    await new Promise(r => setTimeout(r, 450));
+    const rep = offlineCoachReply(q, allowDemo);
+    setRichMessage(wait, rep.text, rep.note);
+    if (!customSys) rememberTurn(q, rep.text);
+    return rep.text;
+  }
+
+  let model = $('geminiModel').value;
+  const sys = customSys || `You are an encouraging, beginner-friendly solid-state physics coach for undergraduate engineering students who have ZERO prior knowledge of solar cells.
+Rules:
+1. Use plain physical intuition first (e.g., built-in electric field as a one-way charge separator, diffusion as a race against recombination) and tie your explanation directly to the live numbers below.
+2. Keep replies concise (4–6 short sentences max) and end with 1 quick observation question for the student.
+3. If the student asks you to demonstrate or show a physical effect, append ONE optional JSON command at the very end wrapped in <sim_action>{"lambda":420,"passSlider":15,"highlightLayer":"emitter","vizTab":"losses","resetParticles":true}</sim_action>. Valid keys: whiteLight (bool), lambda (380-1220), arc (bool), gridPct (1-22), junction (bool), tauSlider (0-100), passSlider (0-100), bsf (bool), slowMo (bool), showIons (bool), vizTab ("bands"|"losses"|"jv"), highlightLayer ("sunlight"|"grid"|"arc"|"emitter"|"scr"|"base"|"bsf"|"rear"), resetParticles (bool).
+4. Simulator control for THIS request: ${allowDemo ? 'Demo requested. Use only the requested settings. For the blue/near-infrared comparison use 420 and 900 nm; for front passivation keep illumination and coating fixed while comparing passivation.' : 'Explanation only. Preserve all settings. Do not emit an action or claim to have changed anything.'}
+5. For a checkpoint, invite a prediction, point to the relevant readout and suggest a single-variable comparison. Only report numerical readings supplied by the simulator. Distinguish J from Jsc and operating efficiency from efficiency at MPP.
+6. If your previous message asked the student a check question, treat their next message as their answer: say what is right, correct what is wrong, and name the observation in the simulator that proves it.`;
+
+  // Grading calls (customSys) are one-off; normal coaching sends the recent conversation for context
+  const requestBody = {
+    systemInstruction: { parts: [{ text: sys }] },
+    contents: [
+      ...(customSys ? [] : chatHistory),
+      { role: 'user', parts: [{ text: `${buildStateSummary()}\n\nStudent message: ${q}` }] }
+    ]
+  };
+
+  const streamTo = partial => renderPartialReply(wait, partial);
+
+  try {
+    const tried = new Set([model]);
+    let res = await callGeminiOnce(model, key, requestBody, streamTo);
+    let switchedNote = '';
+
+    // 1. If model is deprecated/renamed, switch permanently to suggested or available model
+    if (!res.ok && isGeminiRetired(res)) {
+      const errMsg = res.data?.error?.message || '';
+      const suggested = errMsg.match(/models\/(gemini-[\w.-]+)/i)?.[1];
+      let fallback = suggested && !tried.has(suggested) ? suggested : null;
+      if (!fallback) {
+        const avail = cachedGeminiModels.length ? cachedGeminiModels : await fetchGeminiModels(true);
+        fallback = avail.find(m => !tried.has(m)) || null;
+      }
+      if (fallback) {
+        model = fallback;
+        tried.add(model);
+        const sel = $('geminiModel');
+        if (![...sel.options].some(o => o.value === model)) sel.add(new Option(model, model), 0);
+        sel.value = model;
+        updateAIBadge();
+        setThinkLabel(wait, `Switching to ${model}`);
+        res = await callGeminiOnce(model, key, requestBody, streamTo);
+      }
+    }
+
+    // 2. If model hits temporary high demand (503/429), retry once after brief backoff, then try up to 2 alternate
+    //    models (fastest "lite" models first). A timed-out model is not retried — it goes straight to alternates.
+    if (!res.ok && isGeminiBusy(res)) {
+      if (res.status !== 408) {
+        setThinkLabel(wait, `${model} busy — retrying`);
+        await new Promise(r => setTimeout(r, 1100));
+        res = await callGeminiOnce(model, key, requestBody, streamTo);
+      }
+
+      if (!res.ok && isGeminiBusy(res)) {
+        const avail = cachedGeminiModels.length ? cachedGeminiModels : await fetchGeminiModels(true);
+        const dropdownModels = [...$('geminiModel').options].map(o => o.value);
+        const alts = [...new Set([...avail, ...dropdownModels])]
+          .filter(m => !tried.has(m))
+          .sort((a, b) => (b.includes('lite') - a.includes('lite')) || (b.includes('flash') - a.includes('flash')))
+          .slice(0, 2);
+
+        for (const alt of alts) {
+          tried.add(alt);
+          setRichMessage(wait, ''); // clear any partial text from the failed model
+          startThinkingAnim(wait, `${res.status === 408 ? 'Slow reply' : 'High demand'} — trying ${alt}`);
+          const altRes = await callGeminiOnce(alt, key, requestBody, streamTo);
+          if (altRes.ok && altRes.data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+            res = altRes;
+            switchedNote = `Answered by ${alt}`;
+            break;
+          }
+          res = altRes;
+        }
+      }
+    }
+
+    const j = res.data;
+    const textOut = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    // 3. If all Gemini models are still busy/overloaded, seamlessly use the built-in Offline Physics Coach so students are never blocked
+    if (!res.ok || !textOut) {
+      if (isGeminiBusy(res)) {
+        const rep = offlineCoachReply(q, allowDemo);
+        const prefix = `*Google Gemini is ${res.status === 408 ? 'answering too slowly' : 'temporarily experiencing high demand'} — showing built-in physics coach reply (try a faster model or click Send again later for live Gemini):*\n\n`;
+        setRichMessage(wait, prefix + rep.text, rep.note);
+        if (!customSys) rememberTurn(q, rep.text);
+        return rep.text;
+      }
+      const errOut = j?.error?.message || 'No response from Gemini.';
+      setRichMessage(wait, errOut);
+      return errOut;
+    }
+
+    let raw = textOut;
+    let actionNote = '';
+    const m = raw.match(/<sim_action>([\s\S]*?)<\/sim_action>/);
+    if (m) {
+      raw = raw.replace(m[0], '').trim();
+      try { if (allowDemo) actionNote = executeAIAction(JSON.parse(m[1])); } catch {}
+    }
+    const combinedNote = [actionNote, switchedNote].filter(Boolean).join(' · ');
+    setRichMessage(wait, raw, combinedNote);
+    if (!customSys) rememberTurn(q, raw);
+    return raw;
+  } catch (err) {
+    const rep = offlineCoachReply(q, allowDemo);
+    setRichMessage(wait, `*Gemini connection error (${err.message}) — showing built-in physics coach reply:*\n\n` + rep.text, rep.note);
+    if (!customSys) rememberTurn(q, rep.text);
+    return rep.text;
+  }
+}
+
+function checkPOEE() {
+  const response = POEE_STATE[S.stage];
+  response.done = response.choice !== '' && Boolean(response.observation?.trim() && response.note.trim());
+  response.feedback = response.done ? 'Submitted for instructor review. Your original prediction and observations are part of your evidence.' : 'Choose a prediction, record an observation, and explain what the result means.';
+  renderStages();
+  saveNotebook();
+}
+
+$('aiPrompts').addEventListener('click', e => {
+  const tog = e.target.closest('[data-toggle-more]');
+  if (tog) {
+    const more = $('aiChipMore');
+    if (more) {
+      const open = more.classList.toggle('show');
+      const count = more.querySelectorAll('.ai-chip').length;
+      tog.textContent = open ? '− Less' : `+ ${count} more`;
+    }
+    return;
+  }
+  const b = e.target.closest('[data-q]');
+  if (!b) return;
+  pendingQuiz = null; // a chip click is a new question, not a quiz answer
+  addMsg('u', b.dataset.q);
+  askAI(b.dataset.q, null, b.classList.contains('demo') || requestsDemo(b.dataset.q));
+});
+function sendChat() {
+  const q = $('aiInput').value.trim();
+  if (!q) return;
+  $('aiInput').value = '';
+  addMsg('u', q);
+  askAI(q);
+}
+$('aiSend').onclick = sendChat;
+$('aiInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+
+/* ==================== 7. CAPSTONE STEP LOG & EXPORT 1-DAY DISCOVERY NOTEBOOK ==================== */
+const CAPSTONE_LOG = [];
+const DRAFT_KEY = 'maestra-solar-lab-notebook-v1';
+const verificationLabels = ['Coach claim', 'Test performed', 'Measured result', 'Student conclusion'];
+const NOTEBOOK_TYPE = 'maestra.solar-cell-notebook';
+const GUIDE_KEY = 'solar-6.3-guide-answers-v1';
+const initialState = { ...S, showAllControls: false };
+let worksheet = {};
+let worksheetStorageAvailable = true;
+let notebookReady = false;
+let activeCoachCalls = 0;
+function packNotebook() {
+  try {
+    const answers = worksheetStorageAvailable ? localStorage.getItem(GUIDE_KEY) : null;
+    if (answers) worksheet = JSON.parse(answers);
+  } catch {}
+  return {
+    format: NOTEBOOK_TYPE, version: 1, savedAt: new Date().toISOString(),
+    state: {...S, highlightUntil:0, showAllControls:!!S.showAllControls}, responses:POEE_STATE.map((r,i)=>({...r,observation:r.observation||'',stage:STAGES[i].short,question:STAGES[i].poeeQ,
+      prediction:r.choice===''?null:STAGES[i].choices[Number(r.choice)]})), upgrades:CAPSTONE_LOG,
+    messages:[...$('aiLog').children].filter(el=>el.dataset.raw).map(el=>({
+      role: el.classList.contains('u')?'u':el.classList.contains('sys')?'sys':'a',
+      text:el.dataset.raw, time:el.dataset.ts
+    })),
+    verification:verificationLabels.map((_,i)=>$('verify'+i).value),
+    history:chatHistory, pendingQuiz, worksheet, chatDraft:$('aiInput').value,
+    results:{currentDensity_mA_cm2:P.Jop, voltage_V:P.Vop, efficiency_pct:P.eff, efficiencyAtMPP_pct:P.effMpp}
+  };
+}
+function saveNotebook() {
+  if (!notebookReady) return;
+  try {
+    localStorage.setItem(DRAFT_KEY,JSON.stringify(packNotebook()));
+    $('saveStatus').textContent='Saved in this browser. Save JSON to transfer or submit.';
+  } catch { $('saveStatus').textContent='Use Save notebook as… (.json) before closing this page.'; }
+}
+function validateNotebook(d, legacy=false) {
+  const check=ok=>{if(!ok)throw Error('This file is incomplete or is not a supported solar-cell notebook.');};
+  check(d && ((legacy && !d.format) || (d.format===NOTEBOOK_TYPE && d.version===1)));
+  check(d.state && Object.hasOwn(LAYERS,d.state.selectedLayer) && ['bands','losses','jv'].includes(d.state.vizTab));
+  for(const [k,v] of Object.entries(initialState)) {
+    if(k==='showAllControls' && d.state[k]===undefined)continue;
+    check(typeof d.state[k]===typeof v && (typeof v!=='number'||Number.isFinite(d.state[k])));
+  }
+  check(Number.isInteger(d.state.stage) && !!STAGES[d.state.stage]);
+  for(const [k,min,max] of [['lambda',380,1220],['gridPct',1,22],['logNA',14.5,17.5],['bias',0,1],['tauSlider',0,100],['passSlider',0,100]])check(d.state[k]>=min && d.state[k]<=max);
+  check(Array.isArray(d.responses) && d.responses.length===STAGES.length);
+  d.responses.forEach((r,i)=>check(r && (r.choice==='' || STAGES[i].choices.some((_,n)=>String(n)===r.choice)) && typeof r.note==='string' && typeof r.done==='boolean' && typeof (r.feedback??'')==='string' && typeof (r.observation??'')==='string'));
+  check(Array.isArray(d.upgrades) && d.upgrades.every(e=>e && typeof e.change==='string' && ['J','V','eta','etaMpp','FF'].every(k=>Number.isFinite(e[k])) && e.snap && Object.entries(designSnapshot()).every(([k,v])=>typeof e.snap[k]===typeof v && (typeof v!=='number'||Number.isFinite(e.snap[k])))));
+  check(Array.isArray(d.messages) && d.messages.every(m=>m && ['u','a','sys'].includes(m.role) && typeof m.text==='string' && Number.isFinite(Date.parse(m.time))));
+  check(Array.isArray(d.verification) && d.verification.length===4 && d.verification.every(v=>typeof v==='string'));
+  check(!d.history || (Array.isArray(d.history) && d.history.every(m=>m && ['user','model'].includes(m.role) && Array.isArray(m.parts) && m.parts.every(p=>p && typeof p.text==='string'))));
+  check(d.pendingQuiz==null || (Number.isInteger(d.pendingQuiz) && !!STAGES[d.pendingQuiz]));
+  check(!d.worksheet || (typeof d.worksheet==='object' && !Array.isArray(d.worksheet) && Object.entries(d.worksheet).every(([k,v])=>/^\d+$/.test(k) && typeof v==='string')));
+  return d;
+}
+function installNotebook(d, fromFile=false) {
+  for(const key of Object.keys(initialState)) S[key]=d.state[key]??initialState[key];
+  S.highlightUntil=0;
+  d.responses.forEach((r,i)=>{POEE_STATE[i]={choice:r.choice,note:r.note,observation:r.observation||'',done:r.done,feedback:r.feedback||''};});
+  CAPSTONE_LOG.length=0;
+  for(const e of d.upgrades) CAPSTONE_LOG.push(e);
+  d.verification.forEach((v,i)=>$('verify'+i).value=v);
+  $('aiLog').replaceChildren();
+  for(const m of d.messages){const el=addMsg(m.role,m.text);setMessageTime(el,m.time);}
+  chatHistory.length=0;
+  const prior=d.history || d.messages.filter(m=>m.role!=='sys').map(m=>({role:m.role==='u'?'user':'model',parts:[{text:m.text}]}));
+  chatHistory.push(...prior.slice(-CHAT_HISTORY_MAX));
+  while(chatHistory.length && chatHistory[0].role!=='user')chatHistory.shift();
+  pendingQuiz=d.pendingQuiz??null;
+  $('aiInput').value=typeof d.chatDraft==='string'?d.chatDraft:'';
+  if(d.worksheet)worksheet=d.worksheet;
+  if(fromFile && d.worksheet){try{localStorage.setItem(GUIDE_KEY,JSON.stringify(worksheet));worksheetStorageAvailable=true;}catch{worksheetStorageAvailable=false;}}
+}
+function restoreNotebook() {
+  try {
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw)return false;
+    installNotebook(validateNotebook(JSON.parse(raw),true));
+    return true;
+  } catch {return false;}
+}
+document.addEventListener('input',e=>{if(e.target.closest('#verifyPanel,#poeeDetails,.controls')||e.target.type==='range')saveNotebook();});
+document.addEventListener('click',()=>{if(notebookReady)queueMicrotask(saveNotebook);});
+window.addEventListener('pagehide',saveNotebook);
+async function saveJsonAs(data, prefix, status) {
+  const suggestedName = prefix + '_' + data.savedAt.slice(0,10) + '.json';
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  try {
+    if (typeof window.showSaveFilePicker === 'function') {
+      let handle;
+      try {
+        handle = await window.showSaveFilePicker({
+          id:'maestra-solar', suggestedName,
+          types:[{description:'JSON notebook or report',accept:{'application/json':['.json']}}]
+        });
+      } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+      }
+      if (handle) {
+        const stream = await handle.createWritable();
+        await stream.write(blob);
+        await stream.close();
+        status.textContent = 'Saved ' + handle.name + '.';
+        return;
+      }
+    }
+    let name = window.prompt('Enter a filename. To choose a folder, enable “Ask where to save each file” in your browser download settings.',suggestedName);
+    if (name === null) return;
+    name = name.trim().replace(/[<>:"/\\|?*]/g,'_') || suggestedName;
+    if (!/\.json$/i.test(name)) name += '.json';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href=url; link.download=name; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent='Download requested for ' + name + '.';
+  } catch (error) {
+    status.textContent=error.name==='AbortError'?'Save canceled.':'Could not save the file. '+error.message;
+  }
+}
+
+$('saveJson').onclick=()=>saveJsonAs(packNotebook(),'Solar_Cell_Notebook',$('fileStatus'));
+$('loadJson').onclick=()=>$('notebookFile').click();
+$('notebookFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try {
+    const data=validateNotebook(JSON.parse(await file.text()));
+    if(activeCoachCalls)throw Error('Wait for the current coach reply before loading a notebook.');
+    if(!confirm('Load this notebook in place of the open session? Save your current work as JSON first if you want to keep it.'))return;
+    installNotebook(data,true);
+    applyParams({},true);renderStages();saveNotebook();
+    $('fileStatus').textContent='Loaded '+file.name+' · '+data.messages.length+' conversation entries.';
+  } catch(err){$('fileStatus').textContent='Could not load notebook. '+err.message;}
+};
+
+
+function designSnapshot() {
+  return { junction: S.junction, arc: S.arc, gridPct: S.gridPct, tauUs: P.tauUs, passSlider: S.passSlider, bsf: S.bsf, logNA: S.logNA, bias: S.bias, whiteLight: S.whiteLight, lambda: S.lambda };
+}
+
+// Describe what changed since the previous logged step, e.g. "ARC ON · Grid 18%→5%"
+function describeChange(prev, cur) {
+  if (!prev) return 'Starting design';
+  const out = [];
+  const onOff = b => (b ? 'ON' : 'OFF');
+  if (prev.junction !== cur.junction) out.push(`p–n junction ${onOff(cur.junction)}`);
+  if (prev.arc !== cur.arc) out.push(`ARC ${onOff(cur.arc)}`);
+  if (prev.gridPct !== cur.gridPct) out.push(`Grid ${prev.gridPct}%→${cur.gridPct}%`);
+  if (Math.abs(prev.tauUs - cur.tauUs) > 0.05) out.push(`τn ${prev.tauUs.toFixed(1)}→${cur.tauUs.toFixed(1)} µs`);
+  if (prev.passSlider !== cur.passSlider) out.push(`Passivation ${prev.passSlider}→${cur.passSlider}`);
+  if (prev.bsf !== cur.bsf) out.push(`BSF ${onOff(cur.bsf)}`);
+  if (prev.logNA !== cur.logNA) out.push(`log N_A ${prev.logNA.toFixed(1)}→${cur.logNA.toFixed(1)}`);
+  if (prev.bias !== cur.bias) out.push(`Bias ${prev.bias.toFixed(2)}→${cur.bias.toFixed(2)} V`);
+  if (prev.whiteLight !== cur.whiteLight || (!cur.whiteLight && prev.lambda !== cur.lambda)) out.push(cur.whiteLight ? 'AM1.5G light' : `${cur.lambda} nm light`);
+  return out.length ? out.join(' · ') : 'No change';
+}
+
+$('btnLogStep').onclick = () => {
+  const snap = designSnapshot();
+  const prev = CAPSTONE_LOG.length ? CAPSTONE_LOG[CAPSTONE_LOG.length - 1].snap : null;
+  const entry = { time:new Date().toISOString(), n: CAPSTONE_LOG.length, change: describeChange(prev, snap), snap, J: P.Jop, V: P.Vop, eta: P.eff, etaMpp: P.effMpp, FF: P.FF };
+  CAPSTONE_LOG.push(entry);
+  addMsg('sys', `📸 Logged step ${entry.n}: ${entry.change} → J = ${entry.J.toFixed(1)} mA/cm², V = ${entry.V.toFixed(2)} V, η = ${entry.eta.toFixed(1)}% (η at MPP = ${entry.etaMpp.toFixed(1)}%)`);
+};
+
+/* ==================== 8. MAIN LOOP & INIT ==================== */
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  if (S.playing) updateSim(dt);
+  drawCrossSection();
+  drawAux();
+  requestAnimationFrame(loop);
+}
+
+computePhysics();
+const resumed = restoreNotebook();
+applyParams(resumed ? {} : STAGES[0].preset, true);
+renderStages();
+notebookReady = true;
+updateAIBadge();
+if ($('geminiKey').value.trim()) fetchGeminiModels(true); // key saved this session: list every model it can use
+if (!resumed) addMsg('a', 'Welcome! Click any layer on the solar cell or tap a prompt above to explore how sunlight becomes electricity.');
+saveNotebook();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

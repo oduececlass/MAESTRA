@@ -191,7 +191,8 @@ const pages=[
 
 <div class="courseSequence"><article class="courseStep"><span class="stepNum">1</span><h4>Foundations</h4><p>Photon energy, bandgap, absorption, doping, depletion width, electric field, and device structure.</p></article><article class="courseStep"><span class="stepNum">2</span><h4>Photovoltaic operation</h4><p>Generation, quasi-Fermi-level splitting, drift, diffusion, recombination, and collection probability.</p></article><article class="courseStep"><span class="stepNum">3</span><h4>Electrical characteristics</h4><p>Illuminated diode equation, equivalent circuit, J–V behavior, maximum power, and efficiency.</p></article><article class="courseStep"><span class="stepNum">4</span><h4>Optical and device design</h4><p>Multilayer optical stacks, interference, absorber thickness, and absorption–collection tradeoffs.</p></article></div>
 <section class="card"><h3>Recommended prerequisites</h3><div class="prereqGrid"><div class="prereq"><b>Semiconductor statistics</b>Carrier concentration, Fermi level, and thermal voltage.</div><div class="prereq"><b>p–n junctions</b>Built-in potential, depletion approximation, and diode current.</div><div class="prereq"><b>Transport</b>Drift, diffusion, mobility, lifetime, and continuity equations.</div><div class="prereq"><b>Circuits</b>Current–voltage characteristics, power, and equivalent circuits.</div></div></section>
-<div class="callout good"><b>Suggested use.</b> Begin with the metaphor to build intuition, then complete Sections 1–3 in order. Use Section 4 for optical-design and thickness-optimization studies.</div></div>`,init:()=>{}},
+<section class="card"><span class="badge">Final applied project</span><h3>Student AI Project · One-day capstone</h3><p>After the lessons and virtual labs, put the device physics into practice with the five-stage AI-guided solar-cell investigation.</p><button class="pageBtn" onclick="navigate(pages.findIndex(p=>p.id==='student-ai-project'))">Go to Student AI Project →</button></section>
+<div class="callout good"><b>Suggested use.</b> Begin with the metaphor to build intuition, then complete Sections 1–3 in order. Use Section 4 for optical-design and thickness-optimization studies, Section 6.5 for virtual labs, and Section 6.6 for the Student AI Project.</div></div>`,init:()=>{}},
 {id:'light',num:'6.1.1',group:'6.1 Semiconductor & Optical Foundations',title:'Light, Photon Energy, and Bandgap',subtitle:'Relate photon wavelength to energy and determine whether a semiconductor can absorb the photon.',keywords:'light photon wavelength energy bandgap absorption spectrum joules electron volts conversion practice',html:()=>String.raw`
 <div class="photonLesson">
   <div class="photonHero">
@@ -399,10 +400,28 @@ ${figOpticalStack()}
 </div>
 </section>
 <!-- /maestra-vlab:labs-solar -->
+`},
+{id:'student-ai-project',num:'6.6.1',group:'6.6 Student AI Project',title:'Student AI Project: How Sunlight Becomes Electricity',subtitle:'A five-hour, hands-on solar-cell physics investigation with an interactive simulator, POEE checkpoints, AI coaching, and a design capstone.',keywords:'6.3 student AI project Gemini guide lab capstone POEE notebook solar cell physics efficiency',html:()=>String.raw`
+<div class="pvIntro"><h3>One-day engineering project</h3><p>Apply the physics from Section 6.1.2 and the subsequent lessons to a crystalline-silicon solar cell. Begin with the seven device layers and progress toward a simulated cell exceeding 20% efficiency under AM1.5G illumination.</p></div>
+<div class="twoCol">
+<section class="card"><span class="badge">Step 1 · Student worksheet</span><h3>1-Day Student Physics Guide</h3><p>Follow the five-hour schedule, record observations and reflections, document design upgrades, and review the 100-point rubric.</p><a class="topBtn hubTopBtn" href="6.3_Student_1Day_Physics_Guide.html" target="_blank" rel="noopener" style="display:inline-block;white-space:normal">Open Student Guide ↗</a></section>
+<section class="card"><span class="badge">Step 2 · Interactive workspace</span><h3>Solar Cell Physics &amp; AI Lab</h3><p>Explore animated photons and carriers, adjust device parameters, complete POEE checkpoints, and use Gemini or the built-in offline coach.</p><a class="topBtn hubTopBtn" href="6.3_Solar_Cell_Physics_AI_Lab.html" target="_blank" rel="noopener" style="display:inline-block;white-space:normal">Launch Interactive AI Lab ↗</a></section>
+</div>
+<section class="card"><h3>Project roadmap · 5 hours</h3><div class="tableWrap"><table class="compareTable"><thead><tr><th>Stage</th><th>Time</th><th>Investigation</th></tr></thead><tbody>
+<tr><td>1 · Meet the layers</td><td>45 min</td><td>Inspect seven layers and investigate grid shading versus resistance.</td></tr>
+<tr><td>2 · Light → charges</td><td>45 min</td><td>Compare 420, 900 and 1180 nm illumination, photon energy and absorption depth.</td></tr>
+<tr><td>3 · p–n charge separator</td><td>60 min</td><td>Compare junction off/on, fixed ions, electric field and energy bands.</td></tr>
+<tr><td>4 · Beat recombination</td><td>60 min</td><td>Investigate ARC, surface passivation, lifetime and rear back-surface field.</td></tr>
+<tr><td>5 · Design capstone</td><td>90 min</td><td>Upgrade the simulated bare wafer (~4%) beyond 20%, log changes, and verify a coach claim.</td></tr>
+</tbody></table></div></section>
+<div class="callout good"><b>Learning process:</b> Predict → Observe → Explain → Evaluate (POEE). Record measurements and explain the physical mechanism before submitting each checkpoint. Verify AI claims against simulator evidence rather than treating AI responses as authoritative.</div>
+<section class="card"><h3>Assessment and submission</h3><div class="keyGrid"><div class="key"><b>40 points</b>Stages 1–4 POEE discovery</div><div class="key"><b>30 points</b>Capstone upgrade log</div><div class="key"><b>20 points</b>AI coaching and physics verification</div><div class="key"><b>10 points</b>Discovery notebook</div></div><p>Save the notebook JSON in the AI Lab. In the Student Guide, select that lab JSON for the report, then choose <b>Save report as… (.json)</b> to combine your worksheet and notebook. Submit the combined JSON.</p></section>
+<div class="callout"><b>Getting started:</b> Keep the chapter, guide, and lab HTML files in the same folder. The lab has an offline coach; live Gemini coaching requires internet access and a working API key. Keep both project tabs open while working.</div>
 `}
 ];
 
 const learningObjectives={
+'student-ai-project':['Connect device layers, optical absorption and carrier collection to measured performance','Use POEE to investigate losses and optimize simulated efficiency','Verify an AI claim and document evidence in a combined JSON report'],
 labs:['Extract J_SC, V_OC, FF and efficiency versus irradiance and temperature','Extract series and shunt resistance from J–V data'],
 overview:['Follow the prerequisite-based chapter sequence','Distinguish optical, electrostatic, transport, and circuit models'],
 light:['Convert wavelength to photon energy','Compare photon energy with semiconductor bandgap'],

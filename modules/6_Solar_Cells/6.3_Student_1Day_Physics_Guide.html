@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-Day Student Physics Guide — How Sunlight Becomes Electricity (6.1.2)</title>
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --soft:#f8fafc;
+  --accent:#0d9488; --accent-dark:#0f766e; --blue:#2563eb; --amber:#d97706;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f8;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.55}
+.page{max-width:960px;margin:22px auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.08);overflow:hidden}
+.hero{padding:24px 28px;background:linear-gradient(135deg,#08203a 0%,#0f3d56 60%,#0d6e6e 100%);color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(56,211,196,.2);border:1px solid rgba(56,211,196,.45);color:#99f6e4;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.hero h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;color:#cbd5e1;font-size:13.5px;max-width:62ch}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.primary{background:#14b8a6;border-color:#14b8a6;color:#042f2e}
+.btn.primary:hover{background:#2dd4bf}
+
+.content{padding:22px 28px 30px;display:flex;flex-direction:column;gap:22px}
+h2{margin:0 0 10px;font-size:17px;color:#0f2942;border-bottom:2px solid #e2e8f0;padding-bottom:6px;display:flex;align-items:center;gap:8px}
+h2 .num{width:24px;height:24px;border-radius:7px;background:#0d9488;color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+p{margin:0 0 8px}
+
+.meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meta-box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.meta-box label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+.meta-box input{width:100%;margin-top:4px;border:0;border-bottom:1.5px solid #cbd5e1;background:transparent;padding:3px 2px;font:600 13.5px inherit;color:var(--ink);outline:none}
+.meta-box input:focus{border-bottom-color:var(--accent)}
+
+.callout{padding:12px 15px;border-radius:11px;border-left:4px solid var(--accent);background:#f0fdfa;color:#115e59;font-size:13px}
+.callout.warn{border-left-color:var(--amber);background:#fffbeb;color:#78350f}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:700;color:#1e293b}
+td input,td textarea{width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:5px 7px;font:inherit;font-size:12.5px;color:var(--ink);background:#fcfdff;resize:vertical}
+td input:focus,td textarea:focus{outline:2px solid rgba(13,148,136,.35);border-color:var(--accent)}
+
+.stage-card{border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.stage-head b{font-size:14px;color:#0f2942}
+.time-pill{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1}
+.stage-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.stage-body ol{margin:0;padding-left:20px}
+.stage-body li{margin:4px 0}
+.answer-box{width:100%;min-height:54px;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;background:#fcfdff}
+
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gloss-item{border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;background:#fafcff;font-size:12.5px}
+.gloss-item b{color:#0f2942;display:block;margin-bottom:2px}
+
+@media (max-width:740px){
+  .meta-grid,.glossary{grid-template-columns:1fr}
+  .content,.hero{padding:16px}
+}
+@media print{
+  body{background:#fff}
+  .page{margin:0;border:0;border-radius:0;box-shadow:none}
+  .no-print{display:none!important}
+  .stage-card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <span class="badge">1-Day Engineering Project · Zero Prerequisites</span>
+      <h1>How Sunlight Becomes Electricity: Solar Cell Physics &amp; AI Lab</h1>
+      <p>Discover the underlying optical and semiconductor physics of a crystalline-silicon p–n solar cell (Section 6.1.2) through live carrier animation and Socratic Google Gemini AI coaching.</p>
+    </div>
+    <div class="hero-actions no-print">
+      <a class="btn primary" href="6.3_Solar_Cell_Physics_AI_Lab.html">▶ Open Interactive AI Lab</a>
+      <a class="btn" href="6.1_Solar_Cells_Chapter.html#student-ai-project">← 6.1 Chapter</a>
+      <button class="btn" id="loadGuideJson">Load worksheet from notebook</button>
+      <button class="btn" id="mergeGuideJson">Select lab JSON for report</button> <button class="btn" id="saveReportAs" hidden>Save report as… (.json)</button>
+      <input type="file" id="guideJson" accept=".json,application/json" hidden>
+      <span id="guideFileStatus" role="status"></span>
+      <button class="btn" id="btnClearAnswers" title="Erase all answers saved in this browser">✕ Clear answers</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Student Metadata -->
+    <section class="meta-grid">
+      <div class="meta-box"><label>Student Name(s)</label><input type="text" placeholder="Enter your name..."></div>
+      <div class="meta-box"><label>Course / Section</label><input type="text" placeholder="e.g., ECE / Solid-State Electronics"></div>
+      <div class="meta-box"><label>Date</label><input type="text" placeholder="Today's date"></div>
+    </section>
+
+    <div class="callout">
+      <b>No solar-cell background needed!</b> Today’s goal is to build deep physical intuition from scratch—seeing <i>why</i> every layer in a silicon solar cell exists—while learning how engineers collaborate with AI (Google Gemini API) and <b>verify</b> its physics claims against live experiments. Your answers on this page save automatically in this browser.
+    </div>
+
+    <!-- 1-Day Schedule -->
+    <section>
+      <h2><span class="num">1</span> 1-Day Schedule (5 Hours Total)</h2>
+      <table>
+        <thead><tr><th style="width:18%">Block</th><th style="width:28%">Discovery Stage</th><th>Core Physics Question &amp; Deliverable</th></tr></thead>
+        <tbody>
+          <tr><td><b>0:00 – 0:45</b></td><td>Stage 1 · Meet the Layers</td><td>Identify all 7 physical layers in Figure 6.1.2 (grid, ARC + passivation, n⁺ emitter, space-charge region, p-base, p⁺ BSF, rear contact) and explain the front metal grid trade-off.</td></tr>
+          <tr><td><b>0:45 – 1:30</b></td><td>Stage 2 · Light → Charges</td><td>Discover why 420, 900, and 1180 nm photons absorb at different depths (and why E &lt; 1.12 eV passes through).</td></tr>
+          <tr><td><b>1:30 – 2:30</b></td><td>Stage 3 · p–n Charge Separator</td><td>Compare Plain Silicon vs. p–n Junction; link fixed space charge → built-in electric field → Energy Band Hill.</td></tr>
+          <tr><td><b>2:30 – 3:30</b></td><td>Stage 4 · Race Against Recombination</td><td>Map where carriers die (front, bulk, rear) and test ARC, Passivation, Lifetime τ<sub>n</sub>, and Rear BSF.</td></tr>
+          <tr><td><b>3:30 – 5:00</b></td><td>Stage 5 · Capstone (&gt;20% Cell)</td><td>Upgrade a bare ~4% silicon wafer past 20% efficiency, log every step, verify 1 Gemini AI claim, and save your Discovery Notebook as a JSON file.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Beginner Quick Glossary -->
+    <section>
+      <h2><span class="num">2</span> 60-Second Beginner Vocabulary (Zero-Jargon Intuition)</h2>
+      <div class="glossary">
+        <div class="gloss-item"><b>Photon &amp; Bandgap (1.12 eV)</b>Light arrives as tiny energy packets (photons). Silicon needs at least 1.12 eV (λ ≤ 1107 nm) to knock an electron free; lower-energy IR light passes straight through.</div>
+        <div class="gloss-item"><b>Electron–Hole Pair (e⁻ / h⁺)</b>When a photon frees a negative electron (blue), it leaves behind a positive "missing spot" called a hole (red). Both must be separated to get electric current.</div>
+        <div class="gloss-item"><b>Space-Charge Region &amp; Built-In Field</b>Where n-type and p-type silicon meet, fixed + and − ions create a permanent downward electric field—acting like a one-way escalator (e⁻ up, h⁺ down).</div>
+        <div class="gloss-item"><b>Diffusion vs. Recombination</b>Electrons born deep in the p-base wander randomly (diffuse) hoping to reach the escalator before bumping into a hole and vanishing (recombining) as heat.</div>
+      </div>
+    </section>
+
+    <!-- Guided Stages 1-4 -->
+    <section>
+      <h2><span class="num">3</span> Guided Physics Discovery (Stages 1–4 in the Interactive AI Lab)</h2>
+      <p>Each stage ends with a <b>POEE check</b> — <b>P</b>redict, <b>O</b>bserve, <b>E</b>xplain, <b>E</b>valuate — in the lab’s <i>Predict &amp; Check Understanding</i> panel: choose a prediction, record the observation or measurement, explain the physics, then select <b>Submit checkpoint</b>.</p>
+
+      <div class="stage-card">
+        <div class="stage-head"><b>Stage 1 · Meet the 7 Layers (Figure 6.1.2)</b><span class="time-pill">45 min</span></div>
+        <div class="stage-body">
+          <ol>
+            <li>Open <b>6.3_Solar_Cell_Physics_AI_Lab.html</b> and click each of the 7 layers on the cross-section (grid, ARC + passivation, n⁺ emitter, space-charge region, p-base, the thin green p⁺ BSF strip, rear contact) to read its role.</li>
+            <li>Adjust <b>Front Metal Grid Coverage</b> from 1% → 5% → 22% while watching both shadows on the animation and Efficiency (η).</li>
+            <li>Ask Gemini AI: <i>"Why is the front contact a grid instead of a solid metal plate?"</i></li>
+          </ol>
+          <textarea class="answer-box" placeholder="Stage 1 Reflection: In your own words, explain the engineering trade-off of the front metal grid (what goes wrong at 1% vs. 22%)..."></textarea>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-head"><b>Stage 2 · Photon Color, Energy, and Absorption Depth</b><span class="time-pill">45 min</span></div>
+        <div class="stage-body">
+          <ol>
+            <li>Click the <b>Stage 2</b> tab in the lab (it switches to single-color light; <b>↺ Reset Stage</b> restores this starting setup).</li>
+            <li>Test three wavelengths: <b>420 nm (Blue)</b>, <b>900 nm (near-infrared)</b>, and <b>1180 nm (Infrared)</b>. Watch where photons get absorbed!</li>
+          </ol>
+          <table>
+            <thead><tr><th>Wavelength (λ)</th><th>Photon Energy (eV) — show E = 1240 / λ</th><th>Where in silicon is it absorbed?</th><th>Observed Collection Rate (%)</th></tr></thead>
+            <tbody>
+              <tr><td><b>420 nm (Blue)</b></td><td><input type="text" placeholder="1240 / 420 = ?"></td><td><input type="text" placeholder="Top / middle / passes through?"></td><td><input type="text" placeholder="%"></td></tr>
+              <tr><td><b>900 nm (near-infrared)</b></td><td><input type="text" placeholder="1240 / 900 = ?"></td><td><input type="text" placeholder="Top / deep base / passes through?"></td><td><input type="text" placeholder="%"></td></tr>
+              <tr><td><b>1180 nm (IR)</b></td><td><input type="text" placeholder="1240 / 1180 = ? (vs. 1.12 eV)"></td><td><input type="text" placeholder="What happened?"></td><td><input type="text" placeholder="%"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-head"><b>Stage 3 · Why a Solar Cell MUST Have a p–n Junction</b><span class="time-pill">60 min</span></div>
+        <div class="stage-body">
+          <ol>
+            <li>Click the <b>Stage 3</b> tab: the p–n junction starts OFF and the bottom view shows the <b>Energy Band "Hill"</b>.</li>
+            <li>Click inside the silicon to drop 2–3 tracked electron–hole pairs. Watch what happens to them and check J and η.</li>
+            <li>Check <b>p–n Junction (Built-In Field)</b> back ON and click <b>± Ions</b> above the animation. Watch the bands bend and carriers separate!</li>
+          </ol>
+          <textarea class="answer-box" placeholder="Stage 3 Reflection: Why does plain illuminated silicon produce 0% power, and how does the Space-Charge Region fix this?"></textarea>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-head"><b>Stage 4 · The Race Against Recombination</b><span class="time-pill">60 min</span></div>
+        <div class="stage-body">
+          <ol>
+            <li>Click the <b>Stage 4</b> tab: the bottom view shows <b>Where Sunlight Goes</b> (share of incoming light energy). Test each preset button: <i>🔵 Blue + Bad Top</i> and <i>🔴 Near-infrared + Short τ</i>.</li>
+            <li>Watch the flashing recombination markers (<i>Surface recomb.</i>, <i>Bulk recomb.</i>, <i>Rear recomb.</i>) and rescue them with Passivation, Lifetime τ<sub>n</sub>, and Rear BSF (<i>BSF bounce!</i>).</li>
+          </ol>
+          <textarea class="answer-box" placeholder="Stage 4 Reflection: Which layer/upgrade saves blue-light carriers vs. near-infrared-generated carriers, and why?"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 5 Capstone -->
+    <section>
+      <h2><span class="num">4</span> Stage 5 Capstone: Engineer a Bare ~4% Silicon Wafer Past 20% (90 min)</h2>
+      <p>Click <b>🪨 Bare Silicon (~4%)</b> in the lab. Make <b>one physical upgrade at a time</b>, click <b>📸 Log Step</b> after each one (it saves the numbers into your exported notebook), and record how the upgrade changes current (J), voltage (V), and efficiency (η).</p>
+      <div class="callout" style="margin-bottom:10px">
+        <b>Grid comparison: Under full sunlight, hold the other settings fixed. Predict the effect of reducing grid coverage from 5% to 1%, record efficiency at MPP for both settings, and explain the shading–resistance trade-off. Two efficiencies:</b> <b>η</b> is the efficiency at the operating voltage you set (the bare wafer starts at 0.25 V). <b>η at MPP</b> (the “Max at MPP” line under η) is the best the same design could do at its Maximum Power Point. Record both: an upgrade can raise η at MPP a lot while η at 0.25 V barely moves. Step 5 closes that gap.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:21%">Upgrade Step</th>
+            <th style="width:10%">J (mA/cm²)</th>
+            <th style="width:9%">V (V)</th>
+            <th style="width:9%">η (%)</th>
+            <th style="width:10%">η at MPP (%)</th>
+            <th>Physical Mechanism (Why did this change η?)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>0. Bare Wafer Baseline</b></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="Biggest loss right now?"></td></tr>
+          <tr><td><b>1. Add ARC Coating</b></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="Optical reflection effect..."></td></tr>
+          <tr><td><b>2. Tune Front Grid (%)</b></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="Shading vs resistance..."></td></tr>
+          <tr><td><b>3. Improve Lifetime τ<sub>n</sub></b></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="Diffusion length L_n vs wafer..."></td></tr>
+          <tr><td><b>4. Passivation + Rear BSF</b></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="Front & rear recombination..."></td></tr>
+          <tr><td><b>5. Tune Bias to MPP</b></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="Why P = V × J peaks at V_mp..."></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px;font-size:12.5px;color:var(--muted)">The <b>🏆 Modern c-Si (&gt;20%)</b> reference design unlocks only after you complete the Stage 5 check, so you can compare it with your own design.</p>
+
+      <div class="callout warn" style="margin-top:12px">
+        <b>Mandatory engineering verification:</b> Ask the coach a question about your design. In the lab’s Stage 5 verification panel, enter the claim, the test you performed, your measured result, and your conclusion. Export your notebook to submit these four entries.
+      </div>
+      <textarea class="answer-box" style="margin-top:8px" placeholder="Optional worksheet notes. Enter the final verification in the lab for notebook export."></textarea>
+    </section>
+
+    <!-- Grading Rubric -->
+    <section>
+      <h2><span class="num">5</span> 1-Day Project Rubric (100 Points)</h2>
+      <table>
+        <thead><tr><th>Category</th><th style="width:12%">Points</th><th>What Excellent Engineering Work Looks Like</th></tr></thead>
+        <tbody>
+          <tr><td><b>Stages 1–4 POEE Discovery</b></td><td><b>40 pts</b></td><td>All 4 checkpoints completed with clear cause-and-effect links between layers, light depth, built-in electric field, and recombination.</td></tr>
+          <tr><td><b>Capstone Upgrade Log (&gt;20% Cell)</b></td><td><b>30 pts</b></td><td>Achieves η &gt; 20% under AM1.5G at the chosen operating voltage and accurately explains the physical reason behind every single upgrade step (including grid &amp; MPP trade-offs).</td></tr>
+          <tr><td><b>AI Coaching &amp; Physics Verification</b></td><td><b>20 pts</b></td><td>Asks meaningful physics questions to Gemini AI and independently verifies (or corrects) an AI claim using live simulator measurements.</td></tr>
+          <tr><td><b>Exported 1-Day Discovery Notebook</b></td><td><b>10 pts</b></td><td>Submit one JSON notebook containing your checkpoints, capstone steps, verification, worksheet, and timestamped coach conversation. In the lab, choose <b>Save notebook as… (.json)</b>. Here, choose <b>Select lab JSON for report</b> and select that latest file. Choose <b>Save report as… (.json)</b>, select the folder and filename, and submit that combined file. On another computer, open the lab and choose <b>Load notebook (.json)</b>. To resume the worksheet there, use <b>Load worksheet from notebook</b> on this page.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+// Autosave every answer field in this browser so a refresh or closed tab doesn't lose work
+(() => {
+  'use strict';
+  const STORE = 'solar-6.3-guide-answers-v1';
+  const fields = [...document.querySelectorAll('main input, main textarea')];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch { saved = {}; }
+  fields.forEach((el, i) => {
+    if (typeof saved[i] === 'string') el.value = saved[i];
+    el.addEventListener('input', () => {
+      saved = { ...saved, [i]: el.value };
+      try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* storage full or blocked: keep working unsaved */ }
+    });
+  });
+  const filePicker=document.getElementById('guideJson');
+  const status=document.getElementById('guideFileStatus');
+async function saveJsonAs(data, prefix, status) {
+  const suggestedName = prefix + '_' + data.savedAt.slice(0,10) + '.json';
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  try {
+    if (typeof window.showSaveFilePicker === 'function') {
+      let handle;
+      try {
+        handle = await window.showSaveFilePicker({
+          id:'maestra-solar', suggestedName,
+          types:[{description:'JSON notebook or report',accept:{'application/json':['.json']}}]
+        });
+      } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+      }
+      if (handle) {
+        const stream = await handle.createWritable();
+        await stream.write(blob);
+        await stream.close();
+        status.textContent = 'Saved ' + handle.name + '.';
+        return;
+      }
+    }
+    let name = window.prompt('Enter a filename. To choose a folder, enable “Ask where to save each file” in your browser download settings.',suggestedName);
+    if (name === null) return;
+    name = name.trim().replace(/[<>:"/\\|?*]/g,'_') || suggestedName;
+    if (!/\.json$/i.test(name)) name += '.json';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href=url; link.download=name; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent='Download requested for ' + name + '.';
+  } catch (error) {
+    status.textContent=error.name==='AbortError'?'Save canceled.':'Could not save the file. '+error.message;
+  }
+}
+
+  let mode='load';
+  let reportSource=null;
+  const saveReport=document.getElementById('saveReportAs');
+  saveReport.onclick=()=>{
+    if(!reportSource)return;
+    const report={...reportSource, worksheet:Object.fromEntries(fields.map((el,i)=>[i,el.value])), savedAt:new Date().toISOString()};
+    return saveJsonAs(report,'Solar_Cell_Report',status);
+  };
+  for(const [id,action] of [['loadGuideJson','load'],['mergeGuideJson','save']]){
+    document.getElementById(id).onclick=()=>{mode=action;reportSource=null;saveReport.hidden=true;filePicker.click();};
+  }
+  filePicker.onchange=async()=>{
+    const file=filePicker.files[0];filePicker.value='';if(!file)return;
+    try {
+      const data=JSON.parse(await file.text());
+      if(data.format!=='maestra.solar-cell-notebook'||data.version!==1||!Array.isArray(data.messages)||!Array.isArray(data.responses)||!data.state)throw Error('Choose a JSON notebook saved by the solar-cell lab.');
+      if(mode==='load'){
+        if(!data.worksheet||!Object.keys(data.worksheet).length)throw Error('This notebook has no worksheet entries.');
+        if(!Object.entries(data.worksheet).every(([k,v])=>/^\d+$/.test(k)&&typeof v==='string'))throw Error('Unrecognized worksheet data.');
+        if(fields.some(el=>el.value)&&!confirm('Replace the worksheet on this page with the selected notebook’s answers?'))return;
+        saved=data.worksheet;
+        fields.forEach((el,i)=>el.value=saved[i]||'');
+        try{localStorage.setItem(STORE,JSON.stringify(saved));}catch{}
+        status.textContent='Worksheet loaded.';
+      }else{
+        reportSource=data;
+        saveReport.hidden=false;
+        status.textContent='Selected '+file.name+'. Choose Save report as… to set its filename and folder.';
+        saveReport.focus();
+      }
+    }catch(err){status.textContent=err.message;}
+  };
+  document.getElementById('btnClearAnswers').addEventListener('click', () => {
+    if (!confirm('Erase all answers on this worksheet? This cannot be undone.')) return;
+    saved = {};
+    fields.forEach(el => { el.value = ''; });
+    try { localStorage.removeItem(STORE); } catch { /* ignore */ }
+  });
+})();
+</script>
+</body>
+</html>
