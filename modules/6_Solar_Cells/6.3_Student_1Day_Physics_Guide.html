@@ -78,6 +78,9 @@ td input:focus,td textarea:focus{outline:2px solid rgba(13,148,136,.35);border-c
     <div class="hero-actions no-print">
       <a class="btn primary" href="6.3_Solar_Cell_Physics_AI_Lab.html">▶ Open Interactive AI Lab</a>
       <a class="btn" href="6.1_Solar_Cells_Chapter.html#student-ai-project">← 6.1 Chapter</a>
+      <button class="btn" id="saveWorksheetJson">Save worksheet JSON</button>
+      <button class="btn" id="downloadWorksheetJson">Download worksheet JSON</button>
+      <button class="btn" id="reloadWorksheetJson">Reload JSON</button>
       <button class="btn" id="loadGuideJson">Load worksheet from notebook</button>
       <button class="btn" id="mergeGuideJson">Select lab JSON for report</button> <button class="btn" id="saveReportAs" hidden>Save report as… (.json)</button>
       <input type="file" id="guideJson" accept=".json,application/json" hidden>
@@ -259,7 +262,7 @@ async function saveJsonAs(data, prefix, status) {
       try {
         handle = await window.showSaveFilePicker({
           id:'maestra-solar', suggestedName,
-          types:[{description:'JSON notebook or report',accept:{'application/json':['.json']}}]
+          types:[{description:'JSON worksheet, notebook, or report',accept:{'application/json':['.json']}}]
         });
       } catch (error) {
         if (error.name !== 'SecurityError') throw error;
@@ -276,36 +279,67 @@ async function saveJsonAs(data, prefix, status) {
     if (name === null) return;
     name = name.trim().replace(/[<>:"/\\|?*]/g,'_') || suggestedName;
     if (!/\.json$/i.test(name)) name += '.json';
+    downloadJson(blob, name);
+  } catch (error) {
+    status.textContent=error.name==='AbortError'?'Save canceled.':'Could not save the file. '+error.message;
+  }
+}
+
+  const worksheetFormat = 'maestra.solar-cell-worksheet';
+  const collectWorksheet = () => Object.fromEntries(fields.map((el, i) => [i, el.value]));
+  const worksheetExport = () => ({
+    format: worksheetFormat,
+    version: 1,
+    worksheet: collectWorksheet(),
+    savedAt: new Date().toISOString()
+  });
+  document.getElementById('saveWorksheetJson').onclick = () =>
+    saveJsonAs(worksheetExport(), 'Solar_Cell_Worksheet', status);
+  document.getElementById('downloadWorksheetJson').onclick = () => {
+    const data = worksheetExport();
+    const name = 'Solar_Cell_Worksheet_' + data.savedAt.slice(0,10) + '.json';
+    downloadJson(new Blob([JSON.stringify(data,null,2)], {type:'application/json'}), name);
+  };
+
+  function downloadJson(blob, name) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href=url; link.download=name; link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
     status.textContent='Download requested for ' + name + '.';
-  } catch (error) {
-    status.textContent=error.name==='AbortError'?'Save canceled.':'Could not save the file. '+error.message;
   }
-}
 
   let mode='load';
   let reportSource=null;
   const saveReport=document.getElementById('saveReportAs');
   saveReport.onclick=()=>{
     if(!reportSource)return;
-    const report={...reportSource, worksheet:Object.fromEntries(fields.map((el,i)=>[i,el.value])), savedAt:new Date().toISOString()};
+    const report={...reportSource, worksheet:collectWorksheet(), savedAt:new Date().toISOString()};
     return saveJsonAs(report,'Solar_Cell_Report',status);
   };
-  for(const [id,action] of [['loadGuideJson','load'],['mergeGuideJson','save']]){
-    document.getElementById(id).onclick=()=>{mode=action;reportSource=null;saveReport.hidden=true;filePicker.click();};
+  for(const [id,action] of [['reloadWorksheetJson','reload'],['loadGuideJson','load'],['mergeGuideJson','save']]){
+    document.getElementById(id).onclick=()=>{mode=action;if(action!=='reload'){reportSource=null;saveReport.hidden=true;}filePicker.click();};
   }
   filePicker.onchange=async()=>{
+    const action = mode;
     const file=filePicker.files[0];filePicker.value='';if(!file)return;
     try {
       const data=JSON.parse(await file.text());
-      if(data.format!=='maestra.solar-cell-notebook'||data.version!==1||!Array.isArray(data.messages)||!Array.isArray(data.responses)||!data.state)throw Error('Choose a JSON notebook saved by the solar-cell lab.');
-      if(mode==='load'){
-        if(!data.worksheet||!Object.keys(data.worksheet).length)throw Error('This notebook has no worksheet entries.');
-        if(!Object.entries(data.worksheet).every(([k,v])=>/^\d+$/.test(k)&&typeof v==='string'))throw Error('Unrecognized worksheet data.');
-        if(fields.some(el=>el.value)&&!confirm('Replace the worksheet on this page with the selected notebook’s answers?'))return;
+      const isWorksheet = data?.format === worksheetFormat && data.version === 1;
+      const isNotebook = data?.format === 'maestra.solar-cell-notebook' && data.version === 1
+        && Array.isArray(data.messages) && Array.isArray(data.responses) && data.state;
+      if (!isNotebook && !(action === 'reload' && isWorksheet)) {
+        throw Error(action === 'reload'
+          ? 'Choose a saved worksheet JSON or a combined solar-cell report.'
+          : 'Choose a JSON notebook saved by the solar-cell lab.');
+      }
+      if(action!=='save'){
+        const entries = data.worksheet;
+        if (!entries || !Object.keys(entries).length) throw Error('This file has no worksheet entries.');
+        if (typeof entries !== 'object' || Array.isArray(entries) || !Object.entries(entries).every(
+          ([key, value]) => /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < fields.length && typeof value === 'string'
+        )) throw Error('Unrecognized worksheet data.');
+        if (fields.some(el => el.value) && !confirm('Replace the worksheet on this page with the selected file’s answers?')) return;
         saved=data.worksheet;
         fields.forEach((el,i)=>el.value=saved[i]||'');
         try{localStorage.setItem(STORE,JSON.stringify(saved));}catch{}
