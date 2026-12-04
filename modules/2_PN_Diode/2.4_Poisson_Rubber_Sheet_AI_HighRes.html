@@ -666,7 +666,7 @@
       </div>
 
       <label>Model Name</label>
-      <input type="text" id="chatModel" value="gemini-2.5-flash">
+      <input type="text" id="chatModel" value="gemini-3.8-flash" list="maestraModelChoices"><datalist id="maestraModelChoices"><option value="gemini-3.8-flash">gemini-3.8-flash</option><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-flash-latest">gemini-flash-latest</option><option value="gemini-pro-latest">gemini-pro-latest</option></datalist>
 
       <div class="modal-row">
         <div>
@@ -729,7 +729,7 @@
         provider: "google",
         apiKey: "",
         lmUrl: "http://localhost:1234/v1",
-        model: "gemini-2.5-flash",
+        model: "gemini-3.8-flash",
         temperature: 0.6,
         sysPrompt: ""
       };
@@ -870,7 +870,7 @@
         
         els.chatProvider.addEventListener("change", () => {
           els.lmUrlGroup.classList.toggle("hidden", els.chatProvider.value !== "lmstudio");
-          if(els.chatProvider.value === "google") els.chatModel.value = "gemini-2.5-flash";
+          if(els.chatProvider.value === "google") els.chatModel.value = "gemini-3.8-flash";
           if(els.chatProvider.value === "lmstudio") els.chatModel.value = "local-model";
         });
 
@@ -995,7 +995,7 @@
           state.provider = s.provider || "google";
           state.apiKey = s.apiKey || "";
           state.lmUrl = s.lmUrl || "http://localhost:1234/v1";
-          state.model = s.model || "gemini-2.5-flash";
+          state.model = (s.provider !== "lmstudio" && /^gemini-2\.(0|5)-flash$/.test(s.model) ? "gemini-3.8-flash" : s.model || "gemini-3.8-flash");
           state.temperature = s.temperature !== undefined ? s.temperature : 0.6;
           state.sysPrompt = s.sysPrompt || els.chatSysPrompt.value;
         } catch(e) {}
