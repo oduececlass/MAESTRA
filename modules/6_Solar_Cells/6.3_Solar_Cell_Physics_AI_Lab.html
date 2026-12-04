@@ -470,11 +470,7 @@ html[data-theme="dark"] .ai-think-text{background:linear-gradient(90deg,#93c5fd,
         </label>
         <label>Gemini Model
           <div style="display:flex;gap:6px">
-            <select id="geminiModel" style="flex:1;min-width:0">
-              <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Fast &amp; Recommended)</option>
-              <option value="gemini-3.8-pro">gemini-3.8-pro (Deep Reasoning)</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Legacy)</option>
-            </select>
+            <select id="geminiModel" style="flex:1;min-width:0"><option value="gemini-3.8-flash">gemini-3.8-flash</option><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-flash-latest">gemini-flash-latest</option><option value="gemini-pro-latest">gemini-pro-latest</option></select>
             <button class="btn sm" id="btnFetchModels" type="button" title="Load available Gemini models for your API key">↻ Models</button>
           </div>
         </label>
@@ -2528,16 +2524,6 @@ function aiSpeed() {
   return $('aiSpeed')?.value === 'deep' ? 'deep' : 'fast';
 }
 
-// Gemini 3.x models think at a medium/high level by default, which is the main source of delay.
-// Fast mode asks for low thinking: thinkingLevel for Gemini 3+, thinkingBudget for Gemini 2.5.
-function thinkingConfigFor(model) {
-  if (aiSpeed() === 'deep') return null;
-  const id = String(model).toLowerCase();
-  if (/gemini-2\.5/.test(id)) return { thinkingBudget: id.includes('pro') ? 128 : 0 }; // 2.5 Pro cannot turn thinking off
-  if (/gemini-([3-9]|\d{2})/.test(id)) return { thinkingLevel: 'low' };
-  return null;
-}
-
 // Read a Server-Sent-Events body and call onText with the reply so far (thought summaries are skipped)
 async function readGeminiStream(response, onText, onFirstChunk) {
   const reader = response.body.getReader();
@@ -2566,9 +2552,7 @@ async function readGeminiStream(response, onText, onFirstChunk) {
   return { text, finishReason };
 }
 
-async function callGeminiOnce(model, key, baseBody, onText = () => {}, allowThinkingConfig = true) {
-  const thinkingConfig = allowThinkingConfig ? thinkingConfigFor(model) : null;
-  const body = thinkingConfig ? { ...baseBody, generationConfig: { ...(baseBody.generationConfig || {}), thinkingConfig } } : baseBody;
+async function callGeminiOnce(model, key, body, onText = () => {}) {
   const ctrl = new AbortController();
   let timedOut = false;
   const abortWith = () => { timedOut = true; ctrl.abort(); };
@@ -2586,9 +2570,6 @@ async function callGeminiOnce(model, key, baseBody, onText = () => {}, allowThin
       clearFirst();
       const data = await r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
       // Some models reject a thinking setting: retry once without it rather than failing
-      if (r.status === 400 && thinkingConfig && /thinking/i.test(data?.error?.message || '')) {
-        return callGeminiOnce(model, key, baseBody, onText, false);
-      }
       return { ok: false, status: r.status, data };
     }
     const { text, finishReason } = await readGeminiStream(r, onText, clearFirst);
